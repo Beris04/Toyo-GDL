@@ -1,1449 +1,290 @@
 <!doctype html>
-<!-- Toyo Visitas V4.2 · versión de un solo archivo para GitHub Pages -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b4ea2">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Toyo Visitas">
-<title>Toyo Foods · Visitas V3.4</title>
+<title>Toyo Foods · Visitas Lite</title>
 <style>
-:root{
-  --blue:#0b4ea2;--blue2:#062f69;--cyan:#17a2ff;--ink:#10243e;--muted:#6f7f95;--bg:#eef3f8;
-  --card:#fff;--line:#dce5ef;--good:#179c63;--warn:#df8d16;--bad:#d92d20;
-  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)
-}
+:root{--blue:#0b4ea2;--blue2:#06356f;--bg:#f4f7fb;--card:#fff;--ink:#12243a;--muted:#718096;--line:#dce5ef;--good:#168a58;--bad:#c9352b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-body{padding-bottom:calc(78px + var(--safe-b))}
-.topbar{position:sticky;top:0;z-index:30;padding:calc(8px + var(--safe-t)) 12px 8px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 24px #07367524}
-.toprow{height:48px;display:flex;align-items:center;gap:10px;max-width:720px;margin:auto}
-.logo{width:38px;height:38px;border-radius:11px;background:#fff;object-fit:contain}
-.brand{min-width:0;flex:1}.brand b{display:block;font-size:15px}.brand span{display:block;font-size:10px;opacity:.76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.net{font-size:9px;font-weight:900;padding:5px 8px;border-radius:999px;background:#ffffff17;border:1px solid #ffffff26}
-main{max-width:720px;margin:auto;padding:14px 12px 24px}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+body{padding-bottom:26px}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:13px 16px;box-shadow:0 8px 24px #0b4ea224}
+.head{max-width:720px;margin:auto;display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:13px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:950;font-size:13px}
+.head b{display:block;font-size:15px}.head span{display:block;font-size:10px;opacity:.75;margin-top:2px}
+main{max-width:720px;margin:auto;padding:16px 12px}
 .screen{display:none}.screen.active{display:block}
-.hero{background:linear-gradient(135deg,#0b4ea2,#082f64);color:#fff;border-radius:22px;padding:20px;box-shadow:0 16px 34px #0b4ea228}
-.hero small{font-size:10px;font-weight:900;opacity:.72;letter-spacing:.05em}.hero h1{font-size:25px;margin:6px 0 4px}.hero p{font-size:12px;line-height:1.5;margin:0;opacity:.88}
-.sectionTitle{margin:20px 4px 8px;color:var(--muted);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:0 7px 22px #17324d0d}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.actionCard{min-height:125px;border:1px solid var(--line);background:#fff;border-radius:19px;padding:15px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 7px 20px #17324d0d}
-.actionCard .ic{width:42px;height:42px;border-radius:14px;background:#eaf2ff;display:grid;place-items:center;font-size:20px}
-.actionCard b{font-size:14px}.actionCard span{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:4px}
-.actionCard.green .ic{background:#e7f8ef}.actionCard.orange .ic{background:#fff3df}.actionCard.purple .ic{background:#f1eafe}
-.userCard{display:flex;align-items:center;gap:11px}.avatar{width:42px;height:42px;border-radius:13px;background:#eaf2ff;display:grid;place-items:center;font-size:20px}.userCard b{display:block;font-size:13px}.userCard span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
-.field{margin-top:12px}.field label{display:block;font-size:10px;color:var(--muted);font-weight:900;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;border:1px solid #ced9e8;background:#fff;border-radius:13px;padding:11px 12px;color:var(--ink)}
-.field input,.field select{height:47px}.field textarea{min-height:88px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.btn{border:0;border-radius:13px;padding:12px 14px;font-weight:900;background:var(--blue);color:#fff}
-.btn.secondary{background:#edf3fb;color:#24405e;border:1px solid #d5e0ed}.btn.good{background:var(--good)}.btn.bad{background:var(--bad)}.btn:disabled{opacity:.5}
-.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btnbar .btn{flex:1;min-width:120px}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#edf3fb;padding:6px 9px;font-size:10px;font-weight:900;color:#3c536e}
-.visitActive{border:1px solid #b9d8c8;background:#f2fbf6}.visitActive h3{margin:0 0 6px;font-size:15px}.visitActive p{margin:3px 0;font-size:11px;color:#53677f}
-.visitList{display:grid;gap:8px}.visitItem{border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px}.visitItem b{font-size:12px;display:block}.visitItem span{font-size:10px;color:var(--muted);display:block;margin-top:3px}
-.promoList{display:grid;grid-template-columns:1fr 1fr;gap:10px}.promoCard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 7px 20px #17324d0c}.promoCard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f0f2f5}.promoBody{padding:11px}.promoBody b{font-size:12px;display:block}.promoBody p{font-size:10px;color:#52657b;line-height:1.45;margin:5px 0 0;white-space:pre-wrap}.promoMeta{font-size:9px;color:#8793a3;margin-top:7px}
-.empty{padding:24px 14px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed #cbd7e4;border-radius:16px;background:#fafcff}
-.bottom{position:fixed;left:0;right:0;bottom:0;height:calc(68px + var(--safe-b));padding:7px 8px var(--safe-b);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:40}
-.nav{border:0;background:transparent;border-radius:12px;color:#718198;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;font-weight:900}.nav i{font-style:normal;font-size:19px}.nav.active{background:#eef5ff;color:var(--blue)}
-.login{position:fixed;inset:0;z-index:100;background:radial-gradient(800px 500px at 15% 0,#dbeaff,transparent 60%),#f3f6fa;display:flex;align-items:center;justify-content:center;padding:20px}.login.hide{display:none}.loginBox{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:25px;padding:22px;box-shadow:0 24px 70px #17324d26}.loginHead{display:flex;gap:12px;align-items:center}.loginHead img{width:58px;height:58px;border-radius:16px}.loginHead h2{margin:0;font-size:20px}.loginHead p{margin:4px 0 0;color:var(--muted);font-size:10px}.loginErr{display:none;color:var(--bad);font-size:10px;margin-top:9px}.loginErr.show{display:block}
-.adminList{display:grid;gap:8px}.adminRow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px}.adminRow .top{display:flex;justify-content:space-between;gap:10px}.adminRow b{font-size:11px}.adminRow span{font-size:9px;color:var(--muted)}.adminRow p{font-size:10px;color:#53677f;margin:6px 0 0}.miniBtns{display:flex;gap:6px;margin-top:8px}.miniBtns button{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:7px 9px;font-size:9px;font-weight:900}
-.preview{margin-top:10px;display:none}.preview img{max-width:100%;max-height:220px;border-radius:14px;object-fit:contain;border:1px solid var(--line)}
-.toast{position:fixed;left:50%;bottom:calc(82px + var(--safe-b));transform:translateX(-50%);background:#14233a;color:#fff;padding:10px 13px;border-radius:12px;font-size:10px;font-weight:800;z-index:200;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
-
-/* V2 UI */
-.topbar{backdrop-filter:saturate(140%) blur(10px)}
-.toprow{height:54px}
-.logo{width:42px;height:42px;border-radius:14px;box-shadow:0 5px 16px #001b3b2b}
-.brand b{font-size:16px;letter-spacing:.1px}
-main{padding-top:12px}
-.hero{position:relative;overflow:hidden;background:
- radial-gradient(240px 150px at 90% -20%,#33b9ff55,transparent 60%),
- linear-gradient(140deg,#0b4ea2 0%,#073675 58%,#05254f 100%);
- box-shadow:0 18px 44px #0b4ea22b}
-.hero:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-70px;bottom:-95px;background:#ffffff12}
-.hero h1{font-size:27px;letter-spacing:-.4px}
-.hero p{max-width:500px}
-.kpiGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:17px;padding:11px 10px;box-shadow:0 8px 20px #17324d0b;min-height:82px}
-.kpi .num{font-size:23px;font-weight:950;line-height:1;color:#10243e}
-.kpi .lab{font-size:9px;color:var(--muted);font-weight:800;margin-top:7px;line-height:1.25}
-.kpi.good .num{color:#15945d}.kpi.warn .num{color:#d17a0c}.kpi.bad .num{color:#c9332b}
-.progressCard{margin-top:10px;padding:13px 14px}
-.progressTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.progressTop b{font-size:12px}.progressTop span{font-size:10px;color:var(--muted)}
-.progressTrack{height:9px;background:#e9eef5;border-radius:999px;overflow:hidden;margin-top:10px}
-.progressFill{height:100%;width:0;background:linear-gradient(90deg,#0b4ea2,#17a2ff);border-radius:999px;transition:.25s}
-.quickStrip{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:10px}
-.quickVisit{border:0;border-radius:17px;padding:14px;text-align:left;background:linear-gradient(135deg,#102d57,#0b4ea2);color:#fff;box-shadow:0 12px 26px #0b4ea224}
-.quickVisit b{font-size:13px}.quickVisit span{display:block;font-size:9px;opacity:.8;margin-top:3px}
-.lastClient{border:1px solid var(--line);background:#fff;border-radius:17px;padding:13px;box-shadow:0 8px 20px #17324d0a}
-.lastClient b{font-size:10px;display:block}.lastClient span{font-size:9px;color:var(--muted);display:block;margin-top:4px}
-.actionCard{transition:transform .12s ease,box-shadow .12s ease}.actionCard:active{transform:scale(.985)}
-.actionCard .ic{box-shadow:inset 0 0 0 1px #ffffff80}
-.card{box-shadow:0 10px 26px #17324d0b}
-.visitActive{background:linear-gradient(180deg,#f4fcf7,#fff)}
-.sectionTitle{margin-top:18px}
-.field input,.field select,.field textarea{box-shadow:inset 0 1px 2px #1d35570a}
-.btn{box-shadow:0 8px 18px #0b4ea21b}
-.btn.secondary{box-shadow:none}
-.reasonGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.reasonBtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left;font-size:10px;font-weight:850;color:#28445f}
-.reasonBtn.active{border-color:#0b4ea2;background:#edf5ff;color:#0b4ea2}
-.nextActionBox{background:#f8fbff;border:1px solid #d9e6f4;border-radius:14px;padding:11px;margin-top:10px}
-.nextActionBox b{font-size:10px;display:block;margin-bottom:7px}
-.historyHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.historyHead span{font-size:9px;color:var(--muted)}
-.bottom{box-shadow:0 -8px 24px #15324e0b}
-.nav{transition:.15s}.nav.active{background:linear-gradient(180deg,#f2f7ff,#e9f2ff)}
-.nav i{font-size:20px}
-.mapCard{padding:0;overflow:hidden}
-.mapHead{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-bottom:1px solid var(--line)}
-.mapHead b{font-size:11px}.mapHead span{font-size:9px;color:var(--muted)}
-.mapWrap{position:relative;height:250px;background:#eef3f7}
-#visitMap{width:100%;height:100%}
-.mapLoading{position:absolute;inset:0;display:grid;place-items:center;background:#f7f9fc;color:var(--muted);font-size:10px;z-index:2}
-.mapLegend{display:flex;gap:10px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
-.dot.blue{background:#0b4ea2}.dot.green{background:#179c63}.dot.red{background:#d92d20}
-
-.portfolioCard{margin-top:10px;background:linear-gradient(180deg,#ffffff,#f8fbff);border:1px solid #d8e5f3}
-.portfolioMain{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.portfolioPct{font-size:31px;font-weight:950;line-height:1;color:#0b4ea2}
-.portfolioCount{font-size:11px;color:var(--muted);font-weight:800;text-align:right}
-.portfolioNote{font-size:9px;color:var(--muted);margin-top:8px}
-
-@media(max-width:520px){.kpiGrid{grid-template-columns:repeat(2,1fr)}.quickStrip{grid-template-columns:1fr}}
-
-@media(max-width:390px){.grid2,.promoList,.row,.reasonGrid{grid-template-columns:1fr}}
-
-/* V4.2 · UI limpia tipo portal Toyo */
-body{background:#f6f8fb;color:#10284b}
-.topbar{background:#fff;color:#10284b;border-top:3px solid #185db6;border-bottom:1px solid #dce5f0;box-shadow:none}
-.brand span{color:#718198;opacity:1}.net{background:#f3f7fd;border:1px solid #d8e3f1;color:#1d4f91}
-main{max-width:980px;padding-top:18px}.card,.actionCard,.kpi,.lastClient{box-shadow:none;border-color:#d9e3ef}
-.hero{background:#fff;color:#10284b;border:1px solid #d9e3ef;box-shadow:none;padding:24px}.hero small{color:#185db6;opacity:1}.hero p{color:#6d7e96;opacity:1}
-.sectionTitle{color:#185db6}.btn{background:#185db6;box-shadow:none}.btn.good{background:#146c43}.btn.secondary{background:#fff;color:#173a67;border-color:#cbd8e8}
-.field input,.field select,.field textarea{border-radius:12px;border-color:#cbd8e8;background:#fff;box-shadow:none}.field label{color:#60748f;letter-spacing:.02em}
-.bottom{box-shadow:none;border-top-color:#d9e3ef}.nav.active{background:#edf5ff;color:#185db6}
-.formHero{background:#fff;border:1px solid #d9e3ef;border-radius:20px;padding:20px;margin-bottom:12px}
-.formHero .eyebrow{font-size:10px;color:#185db6;font-weight:950;letter-spacing:.08em}.formHero h2{font-size:24px;margin:5px 0;color:#10284b}.formHero p{font-size:11px;color:#6d7e96;margin:0;line-height:1.55}
-.altaGroup{background:#fff;border:1px solid #d9e3ef;border-radius:18px;margin-top:10px;overflow:hidden}.altaGroup>summary{list-style:none;cursor:pointer;padding:14px 15px;font-size:12px;font-weight:950;color:#10284b;display:flex;justify-content:space-between;align-items:center}.altaGroup>summary::-webkit-details-marker{display:none}.altaGroup>summary:after{content:'+';color:#185db6;font-size:18px}.altaGroup[open]>summary:after{content:'–'}.altaBody{border-top:1px solid #e5ebf3;padding:4px 15px 15px}.altaGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.altaGrid.three{grid-template-columns:repeat(3,1fr)}
-.actionPanel{position:sticky;bottom:74px;z-index:15;background:#ffffffee;backdrop-filter:blur(10px);border:1px solid #d9e3ef;border-radius:17px;padding:10px;margin-top:12px}.actionPanel .btnbar{margin-top:0}
-.helper{font-size:9px;color:#75869d;line-height:1.45;margin-top:7px}.mailHint{background:#eef5ff;border:1px solid #d7e6fa;border-radius:13px;padding:10px 12px;font-size:10px;color:#355679;margin-top:10px}
-@media(max-width:640px){main{padding-left:10px;padding-right:10px}.altaGrid,.altaGrid.three{grid-template-columns:1fr}.formHero{padding:17px}.formHero h2{font-size:21px}.actionPanel{bottom:72px}}
-
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 28px #12304c0c}
+.hero{background:linear-gradient(135deg,#0b4ea2,#082f64);color:#fff;border-radius:22px;padding:20px;margin-bottom:12px}
+.hero small{font-size:10px;font-weight:850;opacity:.75}.hero h1{font-size:24px;margin:5px 0}.hero p{font-size:12px;line-height:1.5;margin:0;opacity:.88}
+.field{margin-top:13px}.field label{display:block;font-size:10px;font-weight:850;color:var(--muted);margin:0 0 6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #ccd8e6;border-radius:14px;background:#fff;color:var(--ink);padding:12px}
+.field input,.field select{height:48px}.field textarea{min-height:105px;resize:vertical}
+.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:850;background:var(--blue);color:#fff}
+.btn.secondary{background:#edf3fb;color:#274561;border:1px solid #d5e0ed}
+.btn.good{background:var(--good)}.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.55}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btnrow .btn{flex:1;min-width:130px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.topline h2{font-size:17px;margin:0}.muted{font-size:10px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px}.kpi b{font-size:24px;display:block}.kpi span{font-size:9px;color:var(--muted);font-weight:800}
+.search{position:sticky;top:74px;z-index:5;background:var(--bg);padding:5px 0 9px}
+.list{display:grid;gap:8px}
+.item{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px}
+.item b{font-size:12px;display:block}.item span,.item p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.clientBtn{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;color:var(--ink)}
+.clientBtn b{font-size:12px}.clientBtn span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;background:#eef4fb;padding:6px 9px;font-size:9px;font-weight:850;color:#40566f}
+.status{font-size:10px;color:var(--muted);margin-top:9px}
+.loginWrap{min-height:calc(100vh - 90px);display:flex;align-items:center;justify-content:center}
+.loginBox{width:min(430px,100%)}
+.hidden{display:none!important}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="toprow">
-    <img class="logo" src="data:image/png;base64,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" alt="Toyo Foods">
-    <div class="brand"><b id="topTitle">App Visitas</b><span id="topSub">Toyo Foods · Visitas móvil V3.4</span></div>
-    <span id="net" class="net">●</span>
-  </div>
-</header>
+<header><div class="head"><div class="mark">TOYO</div><div style="flex:1"><b>App Visitas Lite</b><span>Registro móvil · Toyo Foods</span></div><span id="net" class="pill">●</span></div></header>
 
 <main>
-  <section id="home" class="screen active">
-    <div class="hero"><small>TOYO FOODS · MÓVIL</small><h1 id="hello">Hola</h1><p>Tu jornada comercial en una sola vista. Registra visitas, revisa avance y abre herramientas externas sin hacer pesada la app.</p></div>
-
-    <div id="sellerDashboard">
-      <div class="kpiGrid">
-        <div class="kpi"><div id="kpiVisits" class="num">0</div><div class="lab">VISITAS HOY</div>
-        <div class="kpi"><div id="kpiSucursal" class="num">0</div><div class="lab">VISITAS A SUCURSAL</div></div></div>
-        <div class="kpi good"><div id="kpiGoal" class="num">0/5</div><div class="lab">META DIARIA</div></div>
-        <div class="kpi warn"><div id="kpiPending" class="num">5</div><div class="lab">FALTAN</div></div>
-        <div class="kpi"><div id="kpiMinutes" class="num">0</div><div class="lab">MIN. EN CAMPO</div></div>
-      </div>
-      <div class="card progressCard">
-        <div class="progressTop"><b>Avance diario</b><span id="progressText">0 de 5 visitas</span></div>
-        <div class="progressTrack"><div id="progressFill" class="progressFill"></div></div>
-      </div>
-      <div class="quickStrip">
-        <button id="quickNewVisit" class="quickVisit"><b>＋ Nueva visita</b><span>Ir directo al registro de cliente</span></button>
-        <div class="lastClient"><b>ÚLTIMO CLIENTE</b><span id="lastClient">Sin visitas hoy</span></div>
-      </div>
-      <div class="card portfolioCard">
-        <div class="portfolioMain">
-          <div><b style="font-size:12px">Cobertura de cartera · mes actual</b><div id="portfolioPct" class="portfolioPct">0%</div></div>
-          <div id="portfolioCount" class="portfolioCount">0 de 0 clientes visitados</div>
-        </div>
-        <div class="progressTrack"><div id="portfolioFill" class="progressFill"></div></div>
-        <div id="portfolioNote" class="portfolioNote">Se cuentan clientes únicos de tu cartera visitados al menos una vez durante el mes.</div>
-      </div>
-      <div class="sectionTitle">Pendientes de hoy</div>
-      <div id="todayFollowups" class="visitList"><div class="empty">Sin pendientes para hoy.</div></div>
-      <div class="sectionTitle">Resumen del mes</div>
-      <div class="grid2">
-        <div class="card"><b style="font-size:11px">Cumplimiento mensual</b><div id="monthlyProgress" style="font-size:24px;font-weight:950;margin-top:7px">0%</div><span style="font-size:9px;color:var(--muted)">sobre meta diaria acumulada</span></div>
-        <div class="card"><b style="font-size:11px">Prospectos</b><div id="monthlyProspects" style="font-size:24px;font-weight:950;margin-top:7px">0</div><span style="font-size:9px;color:var(--muted)">registrados este mes</span></div>
-      </div>
+<section id="loginScreen" class="screen active">
+  <div class="loginWrap">
+    <div class="card loginBox">
+      <div class="hero"><small>TOYO FOODS</small><h1>Registro de visitas</h1><p>Versión ligera para vendedores y gerencia.</p></div>
+      <div class="field"><label>USUARIO</label><select id="loginUser"><option value="">Selecciona vendedor</option></select></div>
+      <div class="field"><label>CONTRASEÑA</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Contraseña"></div>
+      <button id="loginBtn" class="btn" style="width:100%;margin-top:14px;height:49px">Entrar</button>
+      <div id="loginMsg" class="status"></div>
     </div>
-    <div class="sectionTitle">Visitas a sucursal</div>
-    <div class="card">
-      <div class="historyHead">
-        <div>
-          <b style="font-size:12px">Actividad en sucursal</b>
-          <span style="display:block;margin-top:3px">No afecta la cobertura de cartera</span>
-        </div>
-        <span id="branchVisitsSummary" class="pill">0 visitas</span>
-      </div>
-      <div id="branchVisitsList" class="visitList"><div class="empty">Sin visitas a sucursal este mes.</div></div>
+  </div>
+</section>
+
+<section id="sellerScreen" class="screen">
+  <div class="topline"><div><h2 id="sellerHello">Hola</h2><div id="sellerScope" class="muted"></div></div><button id="sellerLogout" class="btn secondary">Salir</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="todayCount">0</b><span>VISITAS HOY</span></div>
+    <div class="kpi"><b id="monthCount">0</b><span>VISITAS MES</span></div>
+  </div>
+
+  <div class="card">
+    <div class="topline"><div><h2>Registrar visita</h2><div class="muted">Fecha y hora automáticas</div></div><span id="syncState" class="pill">Listo</span></div>
+    <div class="field"><label>CLIENTE ASIGNADO</label><select id="clientSelect"><option value="">Cargando clientes…</option></select></div>
+    <div class="field"><label>BUSCAR CLIENTE</label><input id="clientSearch" placeholder="Código o nombre"></div>
+    <div class="field"><label>MOTIVO DE VISITA</label>
+      <select id="visitType">
+        <option>Visita de Seguimiento</option>
+        <option>Degustación</option>
+        <option>Entrega de Nuevos Productos</option>
+        <option>Entrega de Faltantes</option>
+        <option>Visita Potencialidad</option>
+        <option>Cobranza</option>
+        <option>Recolección de Producto</option>
+      </select>
     </div>
+    <div class="field"><label>COMENTARIOS</label><textarea id="visitNotes" placeholder="Acuerdos, productos revisados, pendientes…"></textarea></div>
+    <button id="saveVisit" class="btn good" style="width:100%;margin-top:14px">Registrar visita</button>
+    <div id="saveMsg" class="status"></div>
+  </div>
 
+  <div class="topline" style="margin-top:18px"><div><h2>Mis clientes</h2><div id="clientCount" class="muted"></div></div></div>
+  <div class="search"><input id="clientListSearch" style="width:100%;height:46px;border:1px solid #ccd8e6;border-radius:14px;padding:12px" placeholder="Buscar en mi cartera"></div>
+  <div id="clientList" class="list"></div>
+</section>
 
-    <div class="sectionTitle">Tu sesión</div>
-    <div class="card userCard"><div class="avatar">👤</div><div style="flex:1"><b id="userName">—</b><span id="userScope">—</span></div><span id="sellerSyncStatus" class="pill">✓ Sincronizado</span></div>
-    <div class="sectionTitle">Herramientas</div>
-    <div class="grid2">
-      <button class="actionCard" data-go="visits"><div class="ic">📍</div><div><b>Visitas</b><span>Selecciona cliente, inicia y finaliza con ubicación.</span></div></button>
-      <button class="actionCard orange" data-go="promos"><div class="ic">🏷️</div><div><b>Promociones</b><span>Consulta imágenes, temas y comentarios vigentes.</span></div></button>
-      <button class="actionCard green" id="openQuote"><div class="ic">🧾</div><div><b>Cotizador</b><span>Abre el cotizador externo.</span></div></button>
-      <button class="actionCard purple" id="openOrders"><div class="ic">🛒</div><div><b>Pedidos</b><span>Abre el portal de pedidos externo.</span></div></button>
-    </div>
-    <div id="adminQuickWrap" style="display:none">
-      <div class="sectionTitle">Administración</div>
-    <div class="sectionTitle">Estado de Cloud</div>
-    <div class="card">
-      <div class="historyHead"><div><b style="font-size:12px">Supabase</b><span id="cloudDiagState" style="display:block;margin-top:3px">Sin probar</span></div><span id="cloudDiagDot" class="pill">●</span></div>
-      <div class="btnbar">
-        <button id="testCloudRead" class="btn secondary">Probar lectura</button>
-        <button id="testCloudWrite" class="btn secondary">Probar escritura</button>
-        <button id="testCloudAll" class="btn secondary">Diagnóstico completo</button>
-      </div>
-      <div id="cloudDiagDetail" class="empty" style="margin-top:10px;text-align:left;white-space:pre-wrap">Aquí aparecerá el resultado real de Supabase.</div>
-    </div>
-    
-      <button class="actionCard" data-go="admin" style="width:100%;min-height:105px"><div class="ic">⚙️</div><div><b>Admin</b><span>Visitas, sincronización y gestión de promociones.</span></div></button>
-    </div>
-  </section>
-
-  <section id="visits" class="screen">
-    <div class="sectionTitle" style="margin-top:3px">Mapa de visitas</div>
-    <div class="card mapCard">
-      <div class="mapHead"><div><b>Ubicación y visitas del día</b><span id="mapStatus"> · se carga solo al entrar a Visitas</span></div><button id="centerMap" class="btn secondary" style="padding:7px 9px">Centrar</button></div>
-      <div class="mapWrap"><div id="mapLoading" class="mapLoading">Cargando mapa…</div><div id="visitMap"></div></div>
-      <div class="mapLegend"><span><i class="dot blue"></i>Tu ubicación</span><span><i class="dot green"></i>Inicio</span><span><i class="dot red"></i>Fin</span></div>
-    </div>
-    <div class="sectionTitle">Registrar visita</div>
-    <div id="activeBox" class="card visitActive" style="display:none"></div>
-    <div class="card" id="visitForm">
-      <div class="field"><label>CLIENTE ASIGNADO</label><select id="clientSelect"><option value="">Selecciona cliente</option></select></div>
-      <div class="field"><label>BUSCAR CLIENTE</label><input id="clientSearch" placeholder="Código o nombre"></div>
-      <div class="field"><label>TIPO DE VISITA</label>
-        <select id="visitType">
-          <option>Visita de Seguimiento</option><option>Degustación</option><option>Entrega de Nuevos Productos</option>
-          <option>Entrega de Faltantes</option><option>Visita Potencialidad</option><option>Cobranza</option>
-          <option>Prospecto</option><option>Recolección de Producto</option>
-        </select>
-      </div>
-      <div class="field"><label>COMENTARIOS</label><textarea id="visitNotes" placeholder="Acuerdos, productos revisados, pendientes…"></textarea></div>
-      <div class="nextActionBox">
-        <b>PRÓXIMA ACCIÓN</b>
-        <select id="nextAction">
-          <option value="">Sin acción definida</option>
-          <option>Dar seguimiento</option><option>Enviar muestra</option><option>Enviar cotización</option>
-          <option>Cobranza</option><option>Volver a visitar</option><option>Enviar información de producto</option>
-        </select>
-        <div class="field"><label>FECHA DE SEGUIMIENTO</label><input id="followupDate" type="date"></div>
-      </div>
-      <div class="btnbar"><button id="startVisit" class="btn good">Iniciar visita</button><button id="endVisit" class="btn bad" disabled>Finalizar</button></div>
-      <div class="btnbar"><button id="cantVisit" class="btn secondary">No pude visitar</button></div>
-      <div id="cantVisitBox" class="nextActionBox" style="display:none">
-        <b>MOTIVO</b>
-        <div class="reasonGrid">
-          <button class="reasonBtn" data-reason="Cliente cerrado">Cliente cerrado</button>
-          <button class="reasonBtn" data-reason="No estaba el encargado">No estaba el encargado</button>
-          <button class="reasonBtn" data-reason="Reagendar">Reagendar</button>
-          <button class="reasonBtn" data-reason="Cliente no disponible">Cliente no disponible</button>
-        </div>
-        <div class="btnbar"><button id="saveCantVisit" class="btn secondary">Guardar intento</button></div>
-      </div>
-    </div>
-    <div class="sectionTitle">Actividad de hoy</div><div class="historyHead"><span id="todaySummary">0 registros</span></div><div id="todayVisits" class="visitList"></div>
-    <div class="sectionTitle">Mi historial Cloud</div>
-    <div class="card">
-      <div class="btnbar" style="margin-top:0"><button id="histThisMonth" class="btn secondary">Este mes</button><button id="histPrevMonth" class="btn secondary">Mes anterior</button><button id="histAll" class="btn secondary">Todo</button></div>
-      <div class="field"><label>MES</label><input id="sellerHistMonth" type="month"></div>
-      <div class="row"><div class="field"><label>DESDE</label><input id="sellerHistFrom" type="date"></div><div class="field"><label>HASTA</label><input id="sellerHistTo" type="date"></div></div>
-      <div class="btnbar"><button id="loadSellerHistory" class="btn secondary">Cargar desde Cloud</button></div>
-      <div id="sellerHistory" class="adminList" style="margin-top:10px"></div>
-    </div>
-
-  </section>
-
-
-  <section id="prospects" class="screen">
-    <div class="formHero">
-      <div class="eyebrow">PROSPECTO · ALTA DE CLIENTE</div>
-      <h2>Alta de cliente</h2>
-      <p>Captura la información del formato oficial. Al terminar podrás descargar el mismo Excel y abrir Outlook dirigido a <b>cfdi@toyofoods.com.mx</b>.</p>
-    </div>
-
-    <details class="altaGroup" open>
-      <summary>Datos fiscales</summary>
-      <div class="altaBody">
-        <div class="field"><label>NOMBRE / RAZÓN SOCIAL (SIN RÉGIMEN CAPITAL)</label><input id="altaRazon" autocomplete="organization"></div>
-        <div class="altaGrid">
-          <div class="field"><label>NOMBRE COMERCIAL</label><input id="altaComercial"></div>
-          <div class="field"><label>R.F.C.</label><input id="altaRFC" autocapitalize="characters"></div>
-          <div class="field"><label>RÉGIMEN FISCAL</label><select id="altaRegimen"></select></div>
-          <div class="field"><label>USO DE CFDI</label><select id="altaCfdi"></select></div>
-          <div class="field"><label>GIRO</label><select id="altaGiro"></select></div>
-          <div class="field"><label>TIPO DE RESTAURANTE</label><select id="altaTipoRest"></select></div>
-          <div class="field"><label>ORIGEN NIVEL 1</label><select id="altaOrigen1"></select></div>
-          <div class="field"><label>ORIGEN NIVEL 2</label><select id="altaOrigen2"></select></div>
-          <div class="field"><label>ESPECIALIDAD NIVEL 1</label><select id="altaEsp1"></select></div>
-          <div class="field"><label>ESPECIALIDAD NIVEL 2</label><select id="altaEsp2"></select></div>
-          <div class="field"><label>ESPECIALIDAD NIVEL 3</label><select id="altaEsp3"></select></div>
-          <div class="field"><label>LICENCIA DE ALCOHOL</label><select id="altaLicAlcohol"></select></div>
-          <div class="field"><label>TIPO DE LICENCIA</label><select id="altaTipoLic"></select></div>
-        </div>
-      </div>
-    </details>
-
-    <details class="altaGroup" open>
-      <summary>Domicilio fiscal y contacto</summary>
-      <div class="altaBody">
-        <div class="field"><label>CALLE</label><input id="altaCalle"></div>
-        <div class="altaGrid three">
-          <div class="field"><label>NÚMERO INTERIOR</label><input id="altaNumInt"></div>
-          <div class="field"><label>NÚMERO EXTERIOR</label><input id="altaNumExt"></div>
-          <div class="field"><label>CÓDIGO POSTAL</label><input id="altaCP" inputmode="numeric"></div>
-        </div>
-        <div class="altaGrid">
-          <div class="field"><label>COLONIA</label><input id="altaColonia"></div>
-          <div class="field"><label>CIUDAD</label><input id="altaCiudad"></div>
-          <div class="field"><label>ESTADO</label><select id="altaEstado"></select></div>
-          <div class="field"><label>MUNICIPIO</label><input id="altaMunicipio"></div>
-          <div class="field"><label>TELÉFONO FIJO</label><input id="altaTelFijo" type="tel"></div>
-          <div class="field"><label>CELULAR</label><input id="altaCel" type="tel"></div>
-        </div>
-        <div class="field"><label>CORREO PARA RECIBIR FACTURAS</label><input id="altaEmailFactura" type="email"></div>
-      </div>
-    </details>
-
-    <details class="altaGroup">
-      <summary>Personas de contacto</summary>
-      <div class="altaBody">
-        <div class="sectionTitle" style="margin-top:10px">Encargado de pagos</div>
-        <div class="altaGrid three">
-          <div class="field"><label>NOMBRE COMPLETO</label><input id="altaPagoNombre"></div>
-          <div class="field"><label>TELÉFONO</label><input id="altaPagoTel" type="tel"></div>
-          <div class="field"><label>E-MAIL</label><input id="altaPagoEmail" type="email"></div>
-        </div>
-        <div class="sectionTitle">Encargado de compras</div>
-        <div class="altaGrid three">
-          <div class="field"><label>NOMBRE COMPLETO</label><input id="altaCompraNombre"></div>
-          <div class="field"><label>TELÉFONO</label><input id="altaCompraTel" type="tel"></div>
-          <div class="field"><label>E-MAIL</label><input id="altaCompraEmail" type="email"></div>
-        </div>
-      </div>
-    </details>
-
-    <details class="altaGroup">
-      <summary>Domicilio de entrega</summary>
-      <div class="altaBody">
-        <div class="field"><label>CALLE</label><input id="altaEntCalle"></div>
-        <div class="altaGrid three">
-          <div class="field"><label>INTERIOR</label><input id="altaEntInt"></div>
-          <div class="field"><label>EXTERIOR</label><input id="altaEntExt"></div>
-          <div class="field"><label>CÓDIGO POSTAL</label><input id="altaEntCP" inputmode="numeric"></div>
-        </div>
-        <div class="altaGrid">
-          <div class="field"><label>COLONIA</label><input id="altaEntColonia"></div>
-          <div class="field"><label>CIUDAD</label><input id="altaEntCiudad"></div>
-          <div class="field"><label>ESTADO</label><select id="altaEntEstado"></select></div>
-          <div class="field"><label>AGENTE DE VENTAS TOYO</label><input id="altaAgente" readonly></div>
-        </div>
-      </div>
-    </details>
-
-    <details class="altaGroup">
-      <summary>Seguimiento comercial</summary>
-      <div class="altaBody">
-        <div class="altaGrid">
-          <div class="field"><label>ESTADO DEL PROSPECTO</label><select id="prosStatus"><option>Nuevo</option><option>En seguimiento</option><option>Muestra entregada</option><option>Cotización enviada</option><option>Alta preparada</option><option>Convertido a cliente</option><option>No interesado</option></select></div>
-          <div class="field"><label>PRÓXIMA ACCIÓN</label><select id="prosNextAction"><option>Dar seguimiento</option><option>Enviar muestra</option><option>Enviar cotización</option><option>Enviar alta a CFDI</option><option>Volver a visitar</option><option>Enviar información de producto</option></select></div>
-        </div>
-        <div class="field"><label>FECHA DE SEGUIMIENTO</label><input id="prosFollowup" type="date"></div>
-        <div class="field"><label>COMENTARIOS</label><textarea id="prosComments" placeholder="Necesidad, productos de interés, acuerdos…"></textarea></div>
-      </div>
-    </details>
-
-    <div class="mailHint">El Excel conserva el formato oficial. Por seguridad del navegador, el archivo se descarga primero; Outlook se abre con destinatario, asunto y mensaje preparados para que solo adjuntes el Excel.</div>
-    <div class="actionPanel">
-      <div class="btnbar">
-        <button id="saveProspect" class="btn good">Guardar alta</button>
-        <button id="downloadAltaExcel" class="btn secondary">Descargar Excel</button>
-        <button id="sendAltaOutlook" class="btn">Excel + Outlook</button>
-      </div>
-    </div>
-
-    <div class="sectionTitle">Mis prospectos / altas</div>
-    <div class="card"><div class="btnbar" style="margin-top:0"><button id="refreshProspects" class="btn secondary">Actualizar desde Cloud</button></div><div id="prospectList" class="adminList" style="margin-top:10px"></div></div>
-  </section>
-
-  <section id="promos" class="screen">
-    <div class="sectionTitle" style="margin-top:3px">Promociones vigentes</div>
-    <div class="card" style="margin-bottom:10px"><span class="pill">Solo se cargan al abrir esta sección</span><button id="refreshPromos" class="btn secondary" style="float:right;padding:7px 10px">Actualizar</button><div style="clear:both"></div></div>
-    <div id="promoList" class="promoList"><div class="empty">Abriendo promociones…</div></div>
-  </section>
-
-  <section id="admin" class="screen">
-    <div class="sectionTitle" style="margin-top:3px">Administración</div>
-    <div class="grid2">
-      <div class="card"><b style="font-size:12px">Visitas Cloud</b><div id="adminVisitStats" style="font-size:24px;font-weight:900;margin-top:7px">—</div><span style="font-size:9px;color:var(--muted)">según filtros</span></div>
-      <div class="card"><b style="font-size:12px">Sincronización</b><div id="queueStats" style="font-size:24px;font-weight:900;margin-top:7px">0</div><span id="syncLabel" style="font-size:9px;color:var(--muted)">Todo sincronizado</span></div>
-      <div class="card"><b style="font-size:12px">Prospectos</b><div id="adminProspectStats" style="font-size:24px;font-weight:900;margin-top:7px">—</div><span style="font-size:9px;color:var(--muted)">según filtros</span></div>
-      <div class="card"><b style="font-size:12px">No visitados</b><div id="adminMissedStats" style="font-size:24px;font-weight:900;margin-top:7px">—</div><span style="font-size:9px;color:var(--muted)">intentos fallidos</span></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <div class="row">
-        <div class="field"><label>VENDEDOR</label><select id="adminVendorFilter"><option value="">Todos</option></select></div>
-        <div class="field"><label>CIUDAD</label><select id="adminCityFilter"><option value="">Todas</option></select></div>
-      </div>
-      <div class="field"><label>MES</label><input id="adminMonthFilter" type="month"></div>
-      <div class="row"><div class="field"><label>DESDE</label><input id="adminFromFilter" type="date"></div><div class="field"><label>HASTA</label><input id="adminToFilter" type="date"></div></div>
-    </div>
-    <div class="btnbar"><button id="loadAdminVisits" class="btn secondary">Cargar visitas Cloud</button><button id="clearAdminFilters" class="btn secondary">Ver todo</button><button id="syncNow" class="btn secondary">Sincronizar</button><button id="exportCsv" class="btn secondary">CSV</button></div>
-    <div id="adminVisits" class="adminList" style="margin-top:12px"></div>
-    <div class="sectionTitle">Resumen por vendedor</div>
-    <div id="adminSellerSummary" class="adminList"></div>
-    <div class="sectionTitle">Clientes sin visitar recientemente</div>
-    <div class="card"><div class="btnbar" style="margin-top:0"><button class="btn secondary" data-aging="15">15 días</button><button class="btn secondary" data-aging="30">30 días</button><button class="btn secondary" data-aging="45">45+ días</button></div><div id="agingClients" class="adminList" style="margin-top:10px"></div></div>
-
-    <div class="sectionTitle">Nueva / editar promoción</div>
-    <div class="card">
-      <input id="promoEditId" type="hidden">
-      <div class="field"><label>TEMA / TÍTULO</label><input id="promoTitle" placeholder="Ej. Promoción Ichimasa septiembre"></div>
-      <div class="field"><label>COMENTARIOS</label><textarea id="promoComments" placeholder="Precio, mecánica, vigencia, objetivo, observaciones…"></textarea></div>
-      <div class="row">
-        <div class="field"><label>DESDE</label><input id="promoStart" type="date"></div>
-        <div class="field"><label>HASTA</label><input id="promoEnd" type="date"></div>
-      </div>
-      <div class="field"><label>IMAGEN</label><input id="promoImage" type="file" accept="image/*"></div>
-      <div id="promoPreview" class="preview"><img id="promoPreviewImg"></div>
-      <div class="btnbar"><button id="savePromo" class="btn good">Guardar promoción</button><button id="cancelPromoEdit" class="btn secondary">Limpiar</button></div>
-    </div>
-    <div class="sectionTitle">Promociones publicadas</div>
-    <div class="btnbar" style="margin-top:0"><button id="loadAdminPromos" class="btn secondary">Actualizar lista</button></div>
-    <div id="adminPromos" class="adminList" style="margin-top:10px"></div>
-  </section>
-
-  <section id="more" class="screen">
-    <div class="sectionTitle" style="margin-top:3px">Más</div>
-    <div class="card userCard"><div class="avatar">👤</div><div><b id="moreUser">—</b><span id="moreScope">—</span></div></div>
-    <div class="btnbar"><button id="moreHistory" class="btn secondary">📚 Mi historial</button></div><div class="btnbar"><button id="moreQuote" class="btn secondary">🧾 Cotizador</button><button id="moreOrders" class="btn secondary">🛒 Pedidos</button></div>
-    <div class="btnbar"><button id="logout" class="btn bad">Cerrar sesión</button></div>
-  </section>
+<section id="adminScreen" class="screen">
+  <div class="topline"><div><h2>Gerencia</h2><div class="muted">Visitas registradas en Supabase</div></div><button id="adminLogout" class="btn secondary">Salir</button></div>
+  <div class="card">
+    <div class="field"><label>VENDEDOR</label><select id="adminVendor"><option value="">Todos</option></select></div>
+    <div class="field"><label>DESDE</label><input id="adminFrom" type="date"></div>
+    <div class="field"><label>HASTA</label><input id="adminTo" type="date"></div>
+    <div class="btnrow"><button id="loadAdmin" class="btn">Cargar visitas</button><button id="clearAdmin" class="btn secondary">Ver todo</button></div>
+    <div id="adminStatus" class="status"></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="adminTotal">0</b><span>VISITAS</span></div>
+    <div class="kpi"><b id="adminSellers">0</b><span>VENDEDORES</span></div>
+  </div>
+  <div id="adminList" class="list"></div>
+</section>
 </main>
-
-<nav class="bottom">
-  <button class="nav active" data-go="home"><i>⌂</i><span>Inicio</span></button>
-  <button class="nav" data-go="visits"><i>📍</i><span>Visitas</span></button>
-  <button class="nav" data-go="prospects"><i>＋</i><span>Alta</span></button>
-  <button class="nav" data-go="promos"><i>🏷️</i><span>Promos</span></button>
-  <button class="nav" data-go="more"><i>☰</i><span>Más</span></button>
-</nav>
-
-<div id="login" class="login"><div class="loginBox">
-  <div class="loginHead"><img src="data:image/png;base64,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"><div><h2>App Visitas</h2><p>Acceso para vendedores y administración.</p></div></div>
-  <div class="field"><label>USUARIO</label><select id="loginUser"><option value="">Selecciona usuario</option></select></div>
-  <div class="field"><label>CONTRASEÑA</label><input id="loginPass" type="password" placeholder="Contraseña"></div>
-  <button id="loginBtn" class="btn" style="width:100%;margin-top:14px;height:49px">Entrar</button>
-  <div id="loginErr" class="loginErr">Usuario o contraseña incorrectos.</div>
-</div></div>
-<div id="toast" class="toast"></div>
 
 <script>
 const SELLERS={"GDL":["AGENTE CLAVE  GDL","GDL - QIN","GDL - VERDE VALLE","GDL1 - OSCAR YEPEZ","GDL13 - SANDRA NAVARRO","GDL14- ARCENIO AGUIRRE","GDL15 - ALDO SIERRA","GDL4 - JULIO DE LA CRUZ","GDL5 - ALAN PEREZ","GDL6 - DANIEL  AGUILAR","GDL8 - HUGO A.","GDL9 - ANTONIO V.","OFICINA GDL","RUTA AMECA GDL","RUTA ARANDAS GDL","RUTA ATOTONILCO GDL","RUTA AUTLAN GDL","RUTA CHAPALA GDL","RUTA JALOSTOTITLAN GDL","RUTA LOS ALTOS GDL","RUTA SAHUAYO GDL","RUTA TAPALPA GDL","RUTA TEPA GDL","RUTA TEQUILA GDL"],"CDMX":["AGENTE CLAVE CDMX","AGENTE CLAVE JAPONES CDMX","CD MEXICO MAYOREO","CD MEXICO MENUDEO","CDMX ABRAHAM","CDMX ADRIAN","CDMX ANDRES","CDMX DAVID","CDMX EDUARDO","CDMX JAVIER","CDMX JESUS","CDMX JONATHAN","CDMX OFICINA AGENTE CLAVE","CDMX RICARDO","CDMX SAKURAI HIROYUKI","CDMX SERGIO","CDMX VARIABLES","CDMX  OFICINA"],"QRO":["QRO 01 ROBERTO LOPEZ"],"PUE":["PUE 02 YAEL MOJICA"],"LEON":["LEO 01 NOE CERVANTES"],"CLN":["CLN 01 - MANUEL  ACQUART","CLN 02 - FRANCISCO VALDEZ"],"MTY":["MTY 01 - JESICA PALOMO","MTY 02 - LUIS HEREDIA","MTY 05 - CARLA HERNANDEZ","MTY 06 - SALOME BARRON"]};
-const CITY_LABELS={"GDL":"Guadalajara","CDMX":"México","QRO":"Querétaro","PUE":"Puebla","LEON":"León","CLN":"Culiacán","MTY":"Monterrey"};
+const CITY_LABELS={GDL:"Guadalajara",CDMX:"México",QRO:"Querétaro",PUE:"Puebla",LEON:"León",CLN:"Culiacán",MTY:"Monterrey"};
+const PASSWORD="Toyo2026";
+const SUPABASE_URL="https://cqgctmpbvlsodfnwscnx.supabase.co";
+const SUPABASE_KEY="sb_publishable_YrwnpHjOzCaCfYonPQu73Q_CZ2F7IBc";
+const VISITS_TABLE="visits";
+const SESSION_KEY="toyo_lite_session_v1";
+const QUEUE_KEY="toyo_lite_queue_v1";
+const LOCAL_KEY="toyo_lite_local_visits_v1";
+let CLIENTS=[],AUTH=null;
 
-const SELLER_CLOUD_ALIASES={
-  "AGENTE CLAVE  GDL":["AGENTE CLAVE GDL","GARIBAY ORTIZ SERGIO JOEL","SERGIO JOEL GARIBAY ORTIZ"],
-  "GDL1 - OSCAR YEPEZ":["YEPEZ MORA OSCAR ALBERTO","OSCAR ALBERTO YEPEZ MORA","OSCAR YEPEZ"],
-  "GDL13 - SANDRA NAVARRO":["SANDRA NAVARRO NAVARRO","SANDRA NAVARRO"],
-  "GDL14- ARCENIO AGUIRRE":["AGUIRRE OJEDA ARCENIO","ARCENIO AGUIRRE"],
-  "GDL15 - ALDO SIERRA":["SIERRA DE ANDA ALDO","ALDO SIERRA"],
-  "GDL4 - JULIO DE LA CRUZ":["DE LA CRUZ PONCE JULIO CESAR","JULIO CESAR DE LA CRUZ PONCE","JULIO DE LA CRUZ"],
-  "GDL5 - ALAN PEREZ":["PEREZ MAR ALAN ROBERTO","ALAN ROBERTO PEREZ MAR","ALAN PEREZ"],
-  "GDL6 - DANIEL  AGUILAR":["AGUILAR NERI DANIEL","DANIEL AGUILAR NERI","DANIEL AGUILAR"],
-  "GDL8 - HUGO A.":["HUGO A.","GDL8 - HUGO A."],
-  "GDL9 - ANTONIO V.":["VELEZ CASTELLANOS ANTONIO","ANTONIO VELEZ CASTELLANOS","ANTONIO V."],
-  "MTY 01 - JESICA PALOMO":["JESSICA PALOMO","JESICA PALOMO"],
-  "MTY 02 - LUIS HEREDIA":["LUIS HEREDIA"],
-  "MTY 05 - CARLA HERNANDEZ":["CARLA HERNÁNDEZ","CARLA HERNANDEZ"],
-  "MTY 06 - SALOME BARRON":["SALOMÉ BARRON","SALOME BARRON"],
-  "QRO 01 ROBERTO LOPEZ":["ROBERTO LOPEZ"],
-  "PUE 02 YAEL MOJICA":["YAEL MOJICA"],
-  "CDMX ABRAHAM":["ABRAHAM RENE VALDES GONZALES","ABRAHAM RENE VALDES GONZALEZ","ABRAHAM"],
-  "CDMX ADRIAN":["DAVID ADRIAN HERNANDEZ GUZMAN","ADRIAN"],
-  "CDMX DAVID":["DAVID ADRIAN HERNANDEZ GUZMAN","DAVID"],
-  "CDMX EDUARDO":["EDUARDO FAUSTINO HERNANDEZ SANCHEZ","EDUARDO"],
-  "CDMX JAVIER":["JAVIER ESPINOSA OLIVARES","JAVIER"],
-  "CDMX JESUS":["JESUS ANTONIO RAMIREZ RIVERA","JESUS"],
-  "CDMX RICARDO":["RICARDO GUTIERREZ BANDERA","RICARDO"],
-  "CDMX SERGIO":["SERGIO SERVIN RIVERA","SERGIO"],
-  "CDMX ANDRES":["ANDRES FIERRO IBAÑEZ","ANDRES FIERRO IBANEZ","ANDRES"],
-  "CDMX JONATHAN":["JONATHAN RAMIREZ","JONATHAN"],
-  "CDMX SAKURAI HIROYUKI":["KHIROYUKI SAKURAI","HIROYUKI SAKURAI","SAKURAI HIROYUKI"]
-};
+const $=s=>document.querySelector(s);
+function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function slug(s){return norm(s).replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function today(){const d=new Date();const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`}
+function monthStart(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-01`}
+function uuid(){return crypto?.randomUUID?.()||("v-"+Date.now()+"-"+Math.random().toString(16).slice(2))}
+function setScreen(id){["loginScreen","sellerScreen","adminScreen"].forEach(x=>$("#"+x).classList.toggle("active",x===id))}
+function allVendors(){return Object.values(SELLERS).flat()}
+function vendorCity(v){for(const [c,vs] of Object.entries(SELLERS))if(vs.includes(v))return c;return ""}
+function getLocal(){try{return JSON.parse(localStorage.getItem(LOCAL_KEY)||"[]")}catch{return[]}}
+function setLocal(v){localStorage.setItem(LOCAL_KEY,JSON.stringify(v))}
+function getQueue(){try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||"[]")}catch{return[]}}
+function setQueue(v){localStorage.setItem(QUEUE_KEY,JSON.stringify(v))}
+function updateNet(){const on=navigator.onLine;$("#net").textContent=on?"● En línea":"● Offline"}
 
-function sellerCloudKeys(vendor){
-  const vals=[vendor,...(SELLER_CLOUD_ALIASES[vendor]||[])];
-  return [...new Set(vals.map(norm).filter(Boolean))];
-}
-function vendorMatchesSeller(cloudVendor,loginVendor){
-  const cv=norm(cloudVendor), keys=sellerCloudKeys(loginVendor);
-  if(!cv)return false;
-  if(keys.includes(cv))return true;
-  // Compatibility: old versions often stored full names while new logins use route/code labels.
-  return keys.some(k=>{
-    const words=k.replace(/\b(gdl|cdmx|mty|qro|pue|leo|cln|agente|clave|oficina|ruta)\b/g,' ')
-                 .replace(/\b\d+\b/g,' ').split(/\s+/).filter(x=>x.length>=4);
-    return words.length && words.every(w=>cv.includes(w));
-  });
-}
-const PORTFOLIO_TOTALS={"AGENTE CLAVE  GDL":318,"GDL - QIN":3,"GDL - VERDE VALLE":2,"GDL1 - OSCAR YEPEZ":138,"GDL13 - SANDRA NAVARRO":111,"GDL14- ARCENIO AGUIRRE":55,"GDL15 - ALDO SIERRA":44,"GDL4 - JULIO DE LA CRUZ":126,"GDL5 - ALAN PEREZ":174,"GDL6 - DANIEL  AGUILAR":116,"GDL8 - HUGO A.":58,"GDL9 - ANTONIO V.":120,"OFICINA GDL":4729,"RUTA AMECA GDL":59,"RUTA ARANDAS GDL":31,"RUTA ATOTONILCO GDL":55,"RUTA AUTLAN GDL":14,"RUTA CHAPALA GDL":83,"RUTA JALOSTOTITLAN GDL":27,"RUTA LOS ALTOS GDL":74,"RUTA SAHUAYO GDL":31,"RUTA TAPALPA GDL":19,"RUTA TEPA GDL":1,"RUTA TEQUILA GDL":61,"AGENTE CLAVE CDMX":23,"AGENTE CLAVE JAPONES CDMX":258,"CD MEXICO MAYOREO":19,"CD MEXICO MENUDEO":10,"CDMX ABRAHAM":92,"CDMX ADRIAN":111,"CDMX ANDRES":104,"CDMX DAVID":82,"CDMX EDUARDO":253,"CDMX JAVIER":274,"CDMX JESUS":237,"CDMX JONATHAN":93,"CDMX OFICINA AGENTE CLAVE":50,"CDMX RICARDO":119,"CDMX SAKURAI HIROYUKI":3,"CDMX SERGIO":172,"CDMX VARIABLES":3,"CDMX  OFICINA":5988,"QRO 01 ROBERTO LOPEZ":118,"PUE 02 YAEL MOJICA":36,"LEO 01 NOE CERVANTES":76,"CLN 01 - MANUEL  ACQUART":81,"CLN 02 - FRANCISCO VALDEZ":48,"MTY 01 - JESICA PALOMO":120,"MTY 02 - LUIS HEREDIA":102,"MTY 05 - CARLA HERNANDEZ":58,"MTY 06 - SALOME BARRON":43};
-const CLIENT_DATA_URL='data/clientes.json';
-const CLIENT_CACHE_KEY='toyo_clientes_cache_v40';
-let CLIENTS_DATA_CACHE=null;
-const AUTH_KEY='toyo_visitas_auth_v1', AUTH_PASS='Toyo2026';
-const ACTIVE_KEY='toyo_active_visit_v1', VISITS_KEY='toyo_visits_local_v1', QUEUE_KEY='toyo_visits_queue_v1', PROMOS_KEY='toyo_promos_local_v1', PROMO_QUEUE_KEY='toyo_promos_queue_v1';
-
-const SUPABASE_URL='https://cqgctmpbvlsodfnwscnx.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_YrwnpHjOzCaCfYonPQu73Q_CZ2F7IBc';
-const VISITS_TABLE='visits', PROMO_TABLE='announcements';
-const APP_VERSION='4.2.0';
-
-const QUOTE_URL='https://beris04.github.io/Cotizador/';
-const ORDERS_URL='https://beris04.github.io/Toyo-MX/';
-const ALTA_REGIMENES=["601-General de Ley Personas Morales", "603-Personas Morales con Fines no Lucrativos", "605-Sueldos y Salarios e Ingresos Asimilados a Salarios", "606-Arrendamiento", "608-Demás ingresos", "609-Consolidación", "610-Residentes en el Extranjero sin Establecimiento Permanente en México", "611-Ingresos por Dividendos (socios y accionistas)", "612-Personas Físicas con Actividades Empresariales y Profesionales", "614-Ingresos por intereses", "616-Sin obligaciones fiscales", "620-Sociedades Cooperativas de Producción que optan por diferir sus ingresos", "621-Incorporación Fiscal", "622-Actividades Agrícolas, Ganaderas, Silvícolas y Pesqueras", "623-Opcional para Grupos de Sociedades", "624-Coordinados", "628-Hidrocarburos", "607-Régimen de Enajenación o Adquisición de Bienes", "629-De los Regímenes Fiscales Preferentes y de las Empresas Multinacionales", "630-Enajenación de acciones en bolsa de valores", "615-Régimen de los ingresos por obtención de premios", "625-Régimen de las Actividades Empresariales con ingresos a través de Plataformas Tecnológicas", "626-Régimen simplificado de confianza"];
-const ALTA_CFDI=["Adquisición de mercancías.", "Devoluciones, descuentos o bonificaciones.", "Gastos en general.", "Construcciones.", "Mobiliario y equipo de oficina por inversiones.", "Equipo de transporte.", "Equipo de computo y accesorios.", "Dados, troqueles, moldes, matrices y herramental.", "Comunicaciones telefónicas.", "Comunicaciones satelitales.", "Otra maquinaria y equipo.", "Honorarios médicos, dentales y gastos hospitalarios.", "Gastos médicos por incapacidad o discapacidad.", "Gastos funerales.", "Donativos.", "Intereses reales efectivamente pagados por créditos hipotecarios (casa habitación).", "Aportaciones voluntarias al SAR.", "Primas por seguros de gastos médicos.", "Gastos de transportación escolar obligatoria.", "Depósitos en cuentas para el ahorro, primas que tengan como base planes de pensiones.", "Pagos por servicios educativos (colegiaturas).", "Sin efectos fiscales.", "Pagos", "Nómina"];
-const ALTA_GIROS=["Abarrotes", "Banquetes", "Bar", "Botanas", "Cafetería", "Carnicerías", "Club social", "Cremería", "Discotecas", "Distribuidor", "Dulcerías", "E-commerce", "Farmacias", "Gimnasio", "Hotel", "Marketplace", "Naturistas", "Otros", "Panadería", "Pescadería", "Restaurante", "Revendedor", "Servicio de comedor", "Supermercado", "Tienda de autoservicios", "Tienda departamental", "Vinatería"];
-const ALTA_ORIGEN1=["No aplica", "Asiático", "Americano", "Europeo", "Africano", "Oceanía", "Otros"];
-const ALTA_ORIGEN2=["No aplica", "Japonés", "Hawaiano", "Italiano", "Argentino", "Chino", "Francés", "Americano", "Español", "Mexicano", "Indú", "Tailandes", "Vietnamita", "Árabe", "Fusión e internacional", "Libanés", "Peruano", "Brasileño", "Otros"];
-const ALTA_ESP=["No aplica", "Sushi", "Ramen", "Poke", "Nigiri", "Sashimi", "Noodles", "Pasta", "Carnes", "Hamburguesas", "Tacos", "Mariscos", "Alitas", "Pizza", "Postres", "Ensaladas", "Café", "Sandwiches", "Pollo", "Saludables", "Baguettes", "Pad Thai", "Tempura", "Arroz", "Cerdo", "Otros"];
-const ALTA_TIPO_REST=["No aplica", "Gourmet", "Tradicional", "De autor", "Otros"];
-const ALTA_LIC=["No aplica", "Si, producto abierto", "Si, producto cerrado", "No"];
-const ALTA_TIPO_LIC=["No aplica", "graduacion baja", "graduacion alta"];
-const ALTA_ESTADOS=["AGUASCALIENTES", "BAJA CALIFORNIA", "BAJA CALIFORNIA SUR", "CAMPECHE", "CDMX", "CHIAPAS", "CHIHUAHUA", "COAHUILA", "COLIMA", "DURANGO", "ESTADO DE MEXICO", "GUANAJUATO", "GUERRERO", "HIDALGO", "JALISCO", "MICHOACAN", "MORELOS", "NAYARIT", "NUEVO LEON", "OAXACA", "PUEBLA", "QUERETARO", "QUINTANA ROO", "SAN LUIS POTOSI", "SIN ESTADO", "SINALOA", "SONORA", "TABASCO", "TAMAULIPAS", "TLAXCALA", "VERACRUZ", "YUCATAN", "ZACATECAS"];
-const ALTA_TEMPLATE_URL='alta_template.xlsx';
-const ALTA_MAIL='cfdi@toyofoods.com.mx';
-
-
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let CLIENTS=[], CURRENT_PROMO_IMAGE='', ADMIN_VISITS_CACHE=[], ADMIN_PROMOS_CACHE=[];
-let MAP=null, MAP_READY=false, MAP_LOADING_PROMISE=null, MAP_CURRENT=null, MAP_LAYER=null, CANT_VISIT_REASON='';
-
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
-function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
-
-function isSucursalVisit(r){
-  const c=norm(r?.client||'');
-  return c==='sucursal'||c.startsWith('sucursal ·')||c.includes('· sucursal')||c.includes('sucursal');
-}
-function slug(s){return norm(s).replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')}
-function clientKey(s){
-  s=String(s||'').trim();
-  if(s.includes(' · '))s=s.split(' · ').slice(1).join(' · ');
-  return norm(s).replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
-}
-function renderPortfolioCoverage(visited,total,source='Cloud'){
-  visited=Math.max(0,Number(visited)||0);total=Math.max(0,Number(total)||0);
-  const pct=total?Math.min(100,Math.round((visited/total)*100)):0;
-  if($('#portfolioPct'))$('#portfolioPct').textContent=pct+'%';
-  if($('#portfolioCount'))$('#portfolioCount').textContent=`${visited} de ${total} clientes visitados`;
-  if($('#portfolioFill'))$('#portfolioFill').style.width=pct+'%';
-  if($('#portfolioNote'))$('#portfolioNote').textContent=`Clientes únicos visitados en el mes · fuente ${source}`;
-}
-async function refreshPortfolioCoverage(){
-  const a=getAuth();if(!a||a.role!=='seller')return;
-  const total=PORTFOLIO_TOTALS[a.vendor]||CLIENTS.length||0, month=new Date().toISOString().slice(0,7), from=month+'-01';
-  const [y,m]=month.split('-').map(Number), to=`${month}-${String(new Date(y,m,0).getDate()).padStart(2,'0')}`;
-  let rows=[],source='local';
+async function sbFetch(path,{method="GET",body=null}={}){
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),9000);
   try{
-    const cols='day,city,vendor,client,type,notes';
-    let path=`/rest/v1/${VISITS_TABLE}?select=${cols}&day=gte.${from}&day=lte.${to}&limit=5000`;
-    if(a.city&&a.city!=='ALL')path+=`&city=eq.${encodeURIComponent(a.city)}`;
-    const cloud=await sbFetch(path);
-    rows=(Array.isArray(cloud)?cloud:[]).filter(r=>!isSucursalVisit(r)&&vendorMatchesSeller(r.vendor,a.vendor));source='Cloud';
-  }catch(e){
-    rows=getLocalVisits().filter(r=>vendorMatchesSeller(r.vendor,a.vendor)&&String(r.day||'').startsWith(month));
-  }
-  const portfolioKeys=CLIENTS.length?new Set(CLIENTS.map(c=>clientKey(c.name)).filter(Boolean)):null;
-  const visited=new Set();
-  rows.forEach(r=>{const meta=visitMeta(r);if(meta.prospect||meta.missed)return;const k=clientKey(r.client);if(k&&(!portfolioKeys||portfolioKeys.has(k)))visited.add(k)});
-  renderPortfolioCoverage(visited.size,total,source);
+    const opt={method,signal:ctrl.signal,headers:{apikey:SUPABASE_KEY}};
+    if(body!==null){opt.headers["Content-Type"]="application/json";opt.headers["Prefer"]="return=minimal";opt.body=JSON.stringify(body)}
+    const r=await fetch(SUPABASE_URL+path,opt),txt=await r.text();
+    if(!r.ok)throw new Error(txt||("HTTP "+r.status));
+    return txt.trim()?JSON.parse(txt):null;
+  }finally{clearTimeout(tm)}
 }
+async function cloudInsert(rec){return sbFetch(`/rest/v1/${VISITS_TABLE}`,{method:"POST",body:rec})}
 
-function today(){return new Date().toISOString().slice(0,10)}
-function uuid(){return crypto?.randomUUID?.()||('id-'+Date.now()+'-'+Math.random().toString(16).slice(2))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
-function fmtTime(v){if(!v)return '—';return new Date(v).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}
-function durationText(sec){sec=Math.max(0,Number(sec)||0);const m=Math.floor(sec/60);return m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`}
-
-function accounts(){
-  const a={Admin:{role:'admin',city:'ALL',vendor:'ALL'}};
-  Object.entries(SELLERS).forEach(([city,vs])=>vs.forEach(v=>a[v]={role:'seller',city,vendor:v}));
-  return a;
-}
-const ACC=accounts();
-
-function getAuth(){try{const a=JSON.parse(localStorage.getItem(AUTH_KEY)||'null');return a&&a.ok?a:null}catch{return null}}
-function setAuth(a){try{a?localStorage.setItem(AUTH_KEY,JSON.stringify(a)):localStorage.removeItem(AUTH_KEY)}catch{};syncSession()}
-function syncSession(){
-  const a=getAuth(), logged=!!a;
-  $('#login').classList.toggle('hide',logged);
-  if(!logged)return;
-  const label=a.role==='admin'?'Administrador':`${CITY_LABELS[a.city]||a.city} · ${a.vendor}`;
-  $('#userName').textContent=a.user;$('#userScope').textContent=label;$('#moreUser').textContent=a.user;$('#moreScope').textContent=label;
-  $('#hello').textContent=`Hola, ${a.role==='admin'?'Admin':a.user.split(' ')[0]}`;
-  $('#adminQuickWrap').style.display=a.role==='admin'?'':'none';
-  renderVisitState();updateDashboard();refreshPortfolioCoverage();
-}
 function fillUsers(){
-  const s=$('#loginUser');
-  const admin=document.createElement('option');admin.value='Admin';admin.textContent='Admin';s.appendChild(admin);
-  Object.entries(SELLERS).forEach(([city,vs])=>{
-    const g=document.createElement('optgroup');g.label=CITY_LABELS[city]||city;
-    vs.slice().sort((a,b)=>a.localeCompare(b,'es')).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;g.appendChild(o)});
+  const s=$("#loginUser");
+  const a=document.createElement("option");a.value="Admin";a.textContent="Admin / Gerencia";s.appendChild(a);
+  for(const [city,vs] of Object.entries(SELLERS)){
+    const g=document.createElement("optgroup");g.label=CITY_LABELS[city]||city;
+    vs.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;g.appendChild(o)});
     s.appendChild(g);
-  });
+  }
+  $("#adminVendor").innerHTML='<option value="">Todos</option>'+allVendors().map(v=>`<option>${esc(v)}</option>`).join("");
 }
 function login(){
-  const u=$('#loginUser').value,p=$('#loginPass').value,pr=ACC[u];
-  const ok=!!pr&&p===AUTH_PASS;$('#loginErr').classList.toggle('show',!ok);
-  if(!ok)return;
-  setAuth({ok:true,user:u,role:pr.role,city:pr.city,vendor:pr.vendor});
-  $('#loginPass').value='';go('home');
+  const u=$("#loginUser").value,p=$("#loginPass").value;
+  if(!u||p!==PASSWORD){$("#loginMsg").textContent="Usuario o contraseña incorrectos.";return}
+  AUTH=u==="Admin"?{role:"admin",user:"Admin"}:{role:"seller",user:u,city:vendorCity(u),vendor:u};
+  localStorage.setItem(SESSION_KEY,JSON.stringify(AUTH));
+  $("#loginPass").value="";bootSession();
 }
-function logout(){localStorage.removeItem(AUTH_KEY);location.reload()}
-
-function go(name){
-  const a=getAuth();if(!a)return;
-  if(name==='admin'&&a.role!=='admin')return;
-  $$('.screen').forEach(x=>x.classList.toggle('active',x.id===name));
-  $$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.go===name));
-  const titles={home:['App Visitas','Toyo Foods · Visitas móvil V3.4'],visits:['Visitas','Clientes asignados y registro'],promos:['Promociones','Material comercial vigente'],admin:['Admin','Visitas y promociones'],more:['Más','Herramientas y sesión']};
-  const t=titles[name]||titles.home;$('#topTitle').textContent=t[0];$('#topSub').textContent=t[1];
-  if(name==='visits'){renderVisitState();renderToday();if(getAuth()?.role==='seller'&&!CLIENTS.length)loadSellerClients();setTimeout(ensureVisitMap,80);if(getAuth()?.role==='seller')setTimeout(loadSellerHistory,120)}
-  if(name==='promos')loadPromos();
-  if(name==='prospects'){initAltaForm();loadMyProspects();}
-  if(name==='admin'){
-    updateQueueStat();
-    loadAdminPromos();
-    setTimeout(async()=>{
-      const test=await cloudTestRead(true);
-      if(test.ok) await loadAdminVisits();
-    },250);
+function logout(){localStorage.removeItem(SESSION_KEY);AUTH=null;CLIENTS=[];setScreen("loginScreen")}
+async function bootSession(){
+  if(!AUTH){try{AUTH=JSON.parse(localStorage.getItem(SESSION_KEY)||"null")}catch{}}
+  if(!AUTH){setScreen("loginScreen");return}
+  if(AUTH.role==="admin"){
+    setScreen("adminScreen");
+    return;
   }
-  if(name==='home'){updateDashboard();if(getAuth()?.role==='seller')refreshPortfolioCoverage();}
+  setScreen("sellerScreen");
+  $("#sellerHello").textContent="Hola, "+AUTH.vendor.split(" ").slice(-2).join(" ");
+  $("#sellerScope").textContent=(CITY_LABELS[AUTH.city]||AUTH.city)+" · "+AUTH.vendor;
+  await loadClients();
+  renderSellerStats();
+  if(navigator.onLine)flushQueue();
 }
-
-function openExternal(url){
-  const a=document.createElement('a');
-  a.href=url;a.target='_blank';a.rel='noopener noreferrer';
-  document.body.appendChild(a);a.click();a.remove();
-}
-
-
-function updateDashboard(){
-  const a=getAuth(),all=getLocalVisits(),rows=all.filter(r=>r.day===today()&&(a?.role==='admin'||r.vendor===a?.vendor));
-  const completed=rows.filter(r=>{const m=visitMeta(r);return !m.missed&&!m.prospect});
-  const count=completed.length,goal=5,pending=Math.max(0,goal-count),mins=Math.round(completed.reduce((s,r)=>s+(Number(r.duration_sec)||0),0)/60);
-  if($('#kpiVisits'))$('#kpiVisits').textContent=count;
-  if($('#kpiGoal'))$('#kpiGoal').textContent=`${count}/${goal}`;
-  if($('#kpiPending'))$('#kpiPending').textContent=pending;
-  if($('#kpiMinutes'))$('#kpiMinutes').textContent=mins;
-  if($('#progressText'))$('#progressText').textContent=`${count} de ${goal} visitas`;
-  if($('#progressFill'))$('#progressFill').style.width=Math.min(100,(count/goal)*100)+'%';
-  const last=completed.slice().sort((x,y)=>String(y.end_ts||'').localeCompare(String(x.end_ts||'')))[0];
-  if($('#lastClient'))$('#lastClient').textContent=last?last.client:'Sin visitas hoy';
-  if($('#sellerDashboard'))$('#sellerDashboard').style.display=a?.role==='seller'?'':'none';
-  if(a?.role==='seller'){
-    const now=new Date(),month=now.toISOString().slice(0,7),todayStr=today(),mine=all.filter(r=>r.vendor===a.vendor),monthRows=mine.filter(r=>String(r.day||'').startsWith(month));
-    const eff=monthRows.filter(r=>{const m=visitMeta(r);return !m.prospect&&!m.missed});
-    const prospects=monthRows.filter(r=>visitMeta(r).prospect).length;
-    const workDays=Math.max(1,[...new Set(eff.map(r=>r.day))].length);
-    if($('#monthlyProgress'))$('#monthlyProgress').textContent=Math.min(100,Math.round((eff.length/(workDays*5))*100))+'%';
-    if($('#monthlyProspects'))$('#monthlyProspects').textContent=prospects;
-    const follow=mine.filter(r=>{const m=visitMeta(r);return m.followup_date===todayStr&&m.next_action});
-    const box=$('#todayFollowups');if(box)box.innerHTML=follow.length?follow.map(r=>{const m=visitMeta(r);return `<div class="visitItem"><b>${esc(r.client)}</b><span>${esc(m.next_action)}</span></div>`}).join(''):'<div class="empty">Sin pendientes para hoy.</div>';
-  }
-}
-function loadCss(href){
-  return new Promise((resolve,reject)=>{
-    if([...document.styleSheets].some(s=>s.href===href))return resolve();
-    const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.onload=resolve;l.onerror=reject;document.head.appendChild(l);
-  });
-}
-function loadJs(src){
-  return new Promise((resolve,reject)=>{
-    if(window.L)return resolve();
-    const s=document.createElement('script');s.src=src;s.async=true;s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
-  });
-}
-async function ensureLeaflet(){
-  if(window.L)return;
-  if(MAP_LOADING_PROMISE)return MAP_LOADING_PROMISE;
-  MAP_LOADING_PROMISE=(async()=>{
-    try{
-      await loadCss('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css');
-      await loadJs('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js');
-    }catch(e){
-      await loadCss('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
-      await loadJs('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
-    }
-  })();
-  return MAP_LOADING_PROMISE;
-}
-async function ensureVisitMap(){
+async function loadClients(){
+  const key=slug(AUTH.vendor),cacheKey="toyo_clients_"+key;
+  $("#clientSelect").innerHTML='<option value="">Cargando clientes…</option>';
   try{
-    $('#mapLoading').style.display='grid';
-    await ensureLeaflet();
-    if(!MAP){
-      MAP=L.map('visitMap',{zoomControl:true,attributionControl:true}).setView([20.6736,-103.344],11);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,updateWhenIdle:true,keepBuffer:1,attribution:'&copy; OpenStreetMap'}).addTo(MAP);
-      MAP_LAYER=L.layerGroup().addTo(MAP);
-    }
-    MAP_READY=true;$('#mapLoading').style.display='none';
-    setTimeout(()=>MAP.invalidateSize(),100);
-    await centerOnCurrentLocation(false);renderVisitMapMarkers();
+    const r=await fetch(`data/clientes/${key}.json?v=1`,{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    CLIENTS=await r.json();
+    localStorage.setItem(cacheKey,JSON.stringify(CLIENTS));
   }catch(e){
-    $('#mapLoading').textContent='No se pudo cargar el mapa. GPS y visitas siguen funcionando.';
-    $('#mapStatus').textContent=' · mapa no disponible';
+    try{CLIENTS=JSON.parse(localStorage.getItem(cacheKey)||"[]")}catch{CLIENTS=[]}
   }
+  fillClientSelect(CLIENTS);
+  renderClientList(CLIENTS);
+  $("#clientCount").textContent=`${CLIENTS.filter(c=>norm(c.name)!=="sucursal").length} clientes asignados`;
 }
-async function centerOnCurrentLocation(force=true){
-  try{
-    const pos=await getPos(),lat=pos.coords.latitude,lng=pos.coords.longitude;
-    if(MAP_READY){
-      if(MAP_CURRENT)MAP.removeLayer(MAP_CURRENT);
-      MAP_CURRENT=L.circleMarker([lat,lng],{radius:8,weight:3,color:'#fff',fillColor:'#0b4ea2',fillOpacity:1}).addTo(MAP);
-      MAP_CURRENT.bindPopup('Tu ubicación actual');
-      if(force||MAP.getZoom()<13)MAP.setView([lat,lng],15);
-      $('#mapStatus').textContent=' · ubicación actualizada';
-    }
-  }catch(e){$('#mapStatus').textContent=' · activa permiso de ubicación'}
+function fillClientSelect(rows){
+  $("#clientSelect").innerHTML='<option value="">Selecciona cliente</option>'+rows.map(c=>`<option value="${esc(c.code)}|||${esc(c.name)}">${esc(c.code)} · ${esc(c.name)}</option>`).join("");
 }
-function renderVisitMapMarkers(){
-  if(!MAP_READY||!MAP_LAYER)return;
-  MAP_LAYER.clearLayers();
-  const a=getAuth(),rows=getLocalVisits().filter(r=>r.day===today()&&(a?.role==='admin'||r.vendor===a?.vendor)&&!r.missed);
-  const bounds=[];
-  rows.forEach(r=>{
-    if(Number.isFinite(Number(r.start_lat))&&Number.isFinite(Number(r.start_lng))){
-      const m=L.circleMarker([+r.start_lat,+r.start_lng],{radius:7,color:'#fff',weight:2,fillColor:'#179c63',fillOpacity:1}).addTo(MAP_LAYER);
-      m.bindPopup(`<b>${esc(r.client)}</b><br>Inicio ${fmtTime(r.start_ts)}`);bounds.push([+r.start_lat,+r.start_lng]);
-    }
-    if(Number.isFinite(Number(r.end_lat))&&Number.isFinite(Number(r.end_lng))){
-      const m=L.circleMarker([+r.end_lat,+r.end_lng],{radius:7,color:'#fff',weight:2,fillColor:'#d92d20',fillOpacity:1}).addTo(MAP_LAYER);
-      m.bindPopup(`<b>${esc(r.client)}</b><br>Fin ${fmtTime(r.end_ts)}`);bounds.push([+r.end_lat,+r.end_lng]);
-    }
-  });
-  const act=getActive();
-  if(act&&Number.isFinite(Number(act.start_lat))&&Number.isFinite(Number(act.start_lng))){
-    const m=L.circleMarker([+act.start_lat,+act.start_lng],{radius:8,color:'#fff',weight:2,fillColor:'#179c63',fillOpacity:1}).addTo(MAP_LAYER);
-    m.bindPopup(`<b>${esc(act.client)}</b><br>Visita activa`);bounds.push([+act.start_lat,+act.start_lng]);
-  }
-  if(bounds.length>1){try{MAP.fitBounds(bounds,{padding:[30,30],maxZoom:15})}catch(e){}}
+function renderClientList(rows){
+  const box=$("#clientList");
+  box.innerHTML=rows.length?rows.slice(0,500).map(c=>`<button class="clientBtn" data-client="${esc(c.code)}|||${esc(c.name)}"><b>${esc(c.name)}</b><span>${esc(c.code)}</span></button>`).join(""):'<div class="item"><span>No se pudo cargar la cartera.</span></div>';
+  box.querySelectorAll("[data-client]").forEach(b=>b.onclick=()=>{const v=b.dataset.client;$("#clientSelect").value=v;window.scrollTo({top:0,behavior:"smooth"})});
 }
-
-async function loadSellerClients(){
-  const a=getAuth();if(!a||a.role!=='seller')return;
-  const key=slug(a.vendor);
-  try{
-    if(!CLIENTS_DATA_CACHE){
-      try{CLIENTS_DATA_CACHE=JSON.parse(localStorage.getItem(CLIENT_CACHE_KEY)||'null')}catch(e){}
-    }
-    if(!CLIENTS_DATA_CACHE){
-      const r=await fetch(CLIENT_DATA_URL,{cache:'force-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
-      CLIENTS_DATA_CACHE=await r.json();
-      try{localStorage.setItem(CLIENT_CACHE_KEY,JSON.stringify(CLIENTS_DATA_CACHE))}catch(e){}
-    }
-    CLIENTS=Array.isArray(CLIENTS_DATA_CACHE?.[key])?CLIENTS_DATA_CACHE[key]:[];
-    fillClientOptions(CLIENTS);
-    refreshPortfolioCoverage();
-    if(!CLIENTS.length)toast('No encontré cartera asignada para este vendedor');
-  }catch(e){CLIENTS=[];fillClientOptions([]);toast('No se pudo cargar la cartera')}
-}
-function fillClientOptions(rows){
-  rows=Array.isArray(rows)?rows.slice():[];
-  if(!rows.some(c=>norm((c?.name||c?.nombre||c?.client||c?.code||c?.codigo||''))==='sucursal')){
-    rows.unshift({code:'SUCURSAL',name:'Sucursal'});
-  }
-  const s=$('#clientSelect'), current=s.value;s.innerHTML='<option value="">Selecciona cliente</option>';
-  rows.forEach(c=>{const o=document.createElement('option');o.value=`${c.code}|||${c.name}`;o.textContent=c.name;s.appendChild(o)});
-  if([...s.options].some(o=>o.value===current))s.value=current;
-}
-function filterClients(){
-  const q=norm($('#clientSearch').value);
-  if(!q)return fillClientOptions(CLIENTS);
-  fillClientOptions(CLIENTS.filter(c=>norm(c.code+' '+c.name).includes(q)).slice(0,250));
-}
-
-
-function packNotes(text,meta={}){
-  return JSON.stringify({v:3,text:text||'',...meta});
-}
-function unpackNotes(v){
-  try{
-    const o=JSON.parse(v||'{}');
-    if(o&&o.v===3)return o;
-  }catch(e){}
-  return {v:0,text:v||''};
-}
-function visitMeta(r){
-  const m=unpackNotes(r.notes);
-  return {
-    text:m.text||'',
-    next_action:r.next_action||m.next_action||'',
-    followup_date:r.followup_date||m.followup_date||'',
-    missed:r.missed===true||m.missed===true,
-    prospect:m.prospect===true||String(r.type||'').toUpperCase()==='PROSPECTO',
-    prospect_status:m.prospect_status||'',
-    prospect_contact:m.prospect_contact||'',
-    prospect_phone:m.prospect_phone||'',
-    prospect_giro:m.prospect_giro||'',
-    prospect_address:m.prospect_address||'',
-    alta_data:m.alta_data||null
-  };
-}
-function monthRange(value){
-  if(!value)return {from:'',to:''};
-  const [y,m]=value.split('-').map(Number),last=new Date(y,m,0).getDate();
-  return {from:`${y}-${String(m).padStart(2,'0')}-01`,to:`${y}-${String(m).padStart(2,'0')}-${String(last).padStart(2,'0')}`};
-}
-function setSellerHistoryMonth(value){
-  const r=monthRange(value);
-  $('#sellerHistMonth').value=value;
-  $('#sellerHistFrom').value=r.from;
-  $('#sellerHistTo').value=r.to;
-  loadSellerHistory();
-}
-
-function getLocalVisits(){try{return JSON.parse(localStorage.getItem(VISITS_KEY)||'[]')}catch{return []}}
-function setLocalVisits(v){localStorage.setItem(VISITS_KEY,JSON.stringify(v))}
-function getQueue(){try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')}catch{return []}}
-
-function getPromoQueue(){try{return JSON.parse(localStorage.getItem(PROMO_QUEUE_KEY)||'[]')}catch{return []}}
-function setPromoQueue(v){localStorage.setItem(PROMO_QUEUE_KEY,JSON.stringify(v||[]));updateQueueStat()}
-function queuePromoRevision(p){
-  const q=getPromoQueue();
-  const id=String(p.promo_id||p.id||uuid());
-  const next={...p,promo_id:id,id};
-  const i=q.findIndex(x=>String(x.promo_id||x.id)===id);
-  if(i>=0)q[i]=next;else q.push(next);
-  setPromoQueue(q);
-}
-
-function setQueue(v){localStorage.setItem(QUEUE_KEY,JSON.stringify(v));updateQueueStat()}
-function getActive(){try{return JSON.parse(localStorage.getItem(ACTIVE_KEY)||'null')}catch{return null}}
-function setActive(v){v?localStorage.setItem(ACTIVE_KEY,JSON.stringify(v)):localStorage.removeItem(ACTIVE_KEY)}
 function selectedClient(){
-  const v=$('#clientSelect').value;if(!v)return null;const [code,name]=v.split('|||');return {code,name};
+  const v=$("#clientSelect").value;if(!v)return null;
+  const [code,name]=v.split("|||");return{code,name};
 }
-function getPos(){
-  return new Promise((resolve,reject)=>{
-    if(!navigator.geolocation)return reject(new Error('Sin GPS'));
-    navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:15000,maximumAge:15000});
-  });
-}
-async function startVisit(){
-  const a=getAuth(),c=selectedClient();if(!a||a.role!=='seller')return;if(!c)return toast('Selecciona un cliente');
-  if(getActive())return toast('Ya hay una visita activa');
-  $('#startVisit').disabled=true;
+async function saveVisit(){
+  const c=selectedClient();if(!c){$("#saveMsg").textContent="Selecciona un cliente.";return}
+  const notes=$("#visitNotes").value.trim(),now=new Date().toISOString();
+  const rec={id:uuid(),day:today(),city:AUTH.city,vendor:AUTH.vendor,client:`${c.code} · ${c.name}`,type:$("#visitType").value,notes,start_ts:now,end_ts:now,duration_sec:0,start_lat:null,start_lng:null,end_lat:null,end_lng:null};
+  $("#saveVisit").disabled=true;$("#saveMsg").textContent="Guardando…";
+  const local=getLocal();local.push(rec);setLocal(local);
   try{
-    const pos=await getPos(), now=new Date().toISOString();
-    setActive({city:a.city,vendor:a.vendor,client:c.name,client_code:c.code,client_name:c.name,type:$('#visitType').value,notes:$('#visitNotes').value.trim(),start_ts:now,start_lat:pos.coords.latitude,start_lng:pos.coords.longitude});
-    renderVisitState();renderVisitMapMarkers();toast('Visita iniciada');
-  }catch(e){toast('Activa permiso de ubicación')}finally{$('#startVisit').disabled=false}
-}
-async function endVisit(){
-  const act=getActive();if(!act)return toast('No hay visita activa');
-  $('#endVisit').disabled=true;
-  try{
-    const pos=await getPos(),end=new Date().toISOString(),dur=Math.max(0,Math.floor((Date.now()-new Date(act.start_ts).getTime())/1000));
-    const nextAction=$('#nextAction').value,followup=$('#followupDate').value;
-    const rec={id:uuid(),day:today(),city:act.city,vendor:act.vendor,client:act.client,type:act.type,notes:packNotes(act.notes,{next_action:nextAction,followup_date:followup}),next_action:nextAction,followup_date:followup,start_ts:act.start_ts,end_ts:end,duration_sec:dur,start_lat:act.start_lat,start_lng:act.start_lng,end_lat:pos.coords.latitude,end_lng:pos.coords.longitude};
-    const rows=getLocalVisits();rows.push(rec);setLocalVisits(rows);setActive(null);
-    $('#visitNotes').value='';$('#nextAction').value='';$('#followupDate').value='';$('#clientSearch').value='';fillClientOptions(CLIENTS);
-    try{await cloudInsertVisit(rec)}catch(e){const q=getQueue();q.push(rec);setQueue(q)}
-    renderVisitState();renderToday();renderVisitMapMarkers();updateDashboard();refreshPortfolioCoverage();toast('Visita finalizada');
-  }catch(e){toast('No se pudo obtener ubicación')}finally{$('#endVisit').disabled=false}
-}
-
-function toggleCantVisit(){
-  const box=$('#cantVisitBox');box.style.display=box.style.display==='none'?'block':'none';
-}
-function chooseReason(reason){
-  CANT_VISIT_REASON=reason;
-  $$('[data-reason]').forEach(b=>b.classList.toggle('active',b.dataset.reason===reason));
-}
-async function saveCantVisit(){
-  const a=getAuth(),c=selectedClient();if(!a||a.role!=='seller')return;if(!c)return toast('Selecciona un cliente');
-  if(!CANT_VISIT_REASON)return toast('Selecciona el motivo');
-  let lat=null,lng=null;
-  try{const p=await getPos();lat=p.coords.latitude;lng=p.coords.longitude}catch(e){}
-  const now=new Date().toISOString();
-  const nextAction=$('#nextAction').value||'Volver a visitar',followup=$('#followupDate').value;
-  const rec={id:uuid(),day:today(),city:a.city,vendor:a.vendor,client:c.name,type:'No pude visitar',notes:packNotes(CANT_VISIT_REASON,{missed:true,next_action:nextAction,followup_date:followup}),next_action:nextAction,followup_date:followup,missed:true,start_ts:now,end_ts:now,duration_sec:0,start_lat:lat,start_lng:lng,end_lat:lat,end_lng:lng};
-  const rows=getLocalVisits();rows.push(rec);setLocalVisits(rows);
-  try{await cloudInsertVisit(rec)}catch(e){const q=getQueue();q.push(rec);setQueue(q)}
-  $('#cantVisitBox').style.display='none';CANT_VISIT_REASON='';$$('[data-reason]').forEach(b=>b.classList.remove('active'));
-  renderToday();updateDashboard();refreshPortfolioCoverage();toast('Intento registrado');
-}
-
-
-function fillSelectOptions(id,values,placeholder='Selecciona'){
-  const s=$(id);if(!s)return;s.innerHTML=`<option value="">${placeholder}</option>`+values.map(v=>`<option>${esc(v)}</option>`).join('');
-}
-function initAltaForm(){
-  fillSelectOptions('#altaRegimen',ALTA_REGIMENES);fillSelectOptions('#altaCfdi',ALTA_CFDI);fillSelectOptions('#altaGiro',ALTA_GIROS);
-  fillSelectOptions('#altaOrigen1',ALTA_ORIGEN1);fillSelectOptions('#altaOrigen2',ALTA_ORIGEN2);fillSelectOptions('#altaEsp1',ALTA_ESP);fillSelectOptions('#altaEsp2',ALTA_ESP);fillSelectOptions('#altaEsp3',ALTA_ESP);
-  fillSelectOptions('#altaTipoRest',ALTA_TIPO_REST);fillSelectOptions('#altaLicAlcohol',ALTA_LIC);fillSelectOptions('#altaTipoLic',ALTA_TIPO_LIC);
-  fillSelectOptions('#altaEstado',ALTA_ESTADOS);fillSelectOptions('#altaEntEstado',ALTA_ESTADOS);
-  const a=getAuth();if($('#altaAgente'))$('#altaAgente').value=a?.role==='seller'?a.vendor:'';
-}
-function altaData(){
-  const v=id=>$(id)?.value?.trim?.()||'';
-  return {razon:v('#altaRazon'),comercial:v('#altaComercial'),rfc:v('#altaRFC').toUpperCase(),regimen:v('#altaRegimen'),cfdi:v('#altaCfdi'),giro:v('#altaGiro'),origen1:v('#altaOrigen1'),origen2:v('#altaOrigen2'),esp1:v('#altaEsp1'),esp2:v('#altaEsp2'),esp3:v('#altaEsp3'),tipoRest:v('#altaTipoRest'),licAlcohol:v('#altaLicAlcohol'),tipoLic:v('#altaTipoLic'),calle:v('#altaCalle'),numInt:v('#altaNumInt'),numExt:v('#altaNumExt'),colonia:v('#altaColonia'),ciudad:v('#altaCiudad'),estado:v('#altaEstado'),municipio:v('#altaMunicipio'),cp:v('#altaCP'),telFijo:v('#altaTelFijo'),cel:v('#altaCel'),emailFactura:v('#altaEmailFactura'),pagoNombre:v('#altaPagoNombre'),pagoTel:v('#altaPagoTel'),pagoEmail:v('#altaPagoEmail'),compraNombre:v('#altaCompraNombre'),compraTel:v('#altaCompraTel'),compraEmail:v('#altaCompraEmail'),entCalle:v('#altaEntCalle'),entInt:v('#altaEntInt'),entExt:v('#altaEntExt'),entColonia:v('#altaEntColonia'),entCiudad:v('#altaEntCiudad'),entEstado:v('#altaEntEstado'),entCP:v('#altaEntCP'),agente:v('#altaAgente')};
-}
-function validateAlta(d){
-  const req=[['Razón social',d.razon],['Nombre comercial',d.comercial],['RFC',d.rfc],['Régimen fiscal',d.regimen],['Uso CFDI',d.cfdi],['Giro',d.giro],['Calle',d.calle],['Ciudad',d.ciudad],['Estado',d.estado],['Código postal',d.cp],['Celular',d.cel],['Correo para facturas',d.emailFactura]];
-  const miss=req.filter(x=>!x[1]).map(x=>x[0]);if(miss.length){toast('Falta: '+miss.slice(0,3).join(', '));return false}return true;
-}
-async function ensureXlsxPopulate(){
-  if(window.XlsxPopulate)return;
-  await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx-populate@1.21.0/browser/xlsx-populate.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('No se pudo cargar generador Excel'));document.head.appendChild(s)});
-}
-function safeFileName(s){return String(s||'CLIENTE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60)||'CLIENTE'}
-async function generateAltaExcel(openOutlook=false){
-  const d=altaData();if(!validateAlta(d))return null;
-  let mailWin=null;if(openOutlook)mailWin=window.open('about:blank','_blank');
-  try{
-    toast('Generando Excel…');await ensureXlsxPopulate();
-    const r=await fetch(ALTA_TEMPLATE_URL,{cache:'force-cache'});if(!r.ok)throw new Error('No se pudo cargar plantilla Excel');
-    const buf=await r.arrayBuffer(), book=await XlsxPopulate.fromDataAsync(buf), sh=book.sheet('ALTA DE CLIENTES 2024 ');
-    const cells={B13:d.razon,B14:d.comercial,B15:d.rfc,B16:d.regimen,B17:d.cfdi,B18:d.giro,B19:d.origen1,B20:d.origen2,B21:d.esp1,B22:d.esp2,B23:d.esp3,B24:d.tipoRest,B25:d.licAlcohol,B26:d.tipoLic,B27:d.calle,C28:d.numInt,F28:d.numExt,B29:d.colonia,B30:d.ciudad,B31:d.estado,B32:d.municipio,B33:d.cp,B34:d.telFijo,B35:d.cel,B36:d.emailFactura,B40:d.pagoNombre,B41:d.pagoTel,B42:d.pagoEmail,B44:d.compraNombre,B45:d.compraTel,B46:d.compraEmail,B48:d.entCalle,C49:d.entInt,F49:d.entExt,B50:d.entColonia,B51:d.entCiudad,B52:d.entEstado,B53:d.entCP,B55:d.agente};
-    Object.entries(cells).forEach(([c,v])=>sh.cell(c).value(v||''));
-    const blob=await book.outputAsync(), url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download=`ALTA_CLIENTE_${safeFileName(d.comercial||d.razon)}.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);
-    toast('Excel descargado');
-    if(openOutlook){
-      const subject=`Alta de cliente - ${d.comercial||d.razon}`;
-      const body=`Buen día,%0D%0A%0D%0AComparto el formato de alta de cliente de ${encodeURIComponent(d.comercial||d.razon)}.%0D%0A%0D%0AAgente: ${encodeURIComponent(d.agente)}%0D%0A%0D%0AFavor de revisar el archivo Excel adjunto.%0D%0A%0D%0AGracias.`;
-      const outlook=`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(ALTA_MAIL)}&subject=${encodeURIComponent(subject)}&body=${body}`;
-      if(mailWin)mailWin.location.href=outlook;else window.location.href=`mailto:${ALTA_MAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
-    }
-    return true;
-  }catch(e){if(mailWin)mailWin.close();console.error(e);toast(e.message||'No se pudo generar Excel');return null}
-}
-async function saveProspect(){
-  const a=getAuth();if(!a||a.role!=='seller')return;
-  const d=altaData();if(!validateAlta(d))return;
-  $('#saveProspect').disabled=true;
-  try{
-    let lat=null,lng=null;try{const p=await getPos();lat=p.coords.latitude;lng=p.coords.longitude}catch(e){}
-    const now=new Date().toISOString(),comments=$('#prosComments').value.trim(),status=$('#prosStatus').value,next=$('#prosNextAction').value,follow=$('#prosFollowup').value;
-    const meta={prospect:true,prospect_status:status,prospect_contact:d.compraNombre||d.pagoNombre,prospect_phone:d.compraTel||d.cel,prospect_giro:d.giro,prospect_address:[d.calle,d.numExt,d.colonia,d.ciudad,d.estado,d.cp].filter(Boolean).join(', '),next_action:next,followup_date:follow,alta_data:d};
-    const rec={id:uuid(),day:today(),city:a.city,vendor:a.vendor,client:d.comercial||d.razon,type:'PROSPECTO',notes:packNotes(comments,meta),start_ts:now,end_ts:now,duration_sec:0,start_lat:lat,start_lng:lng,end_lat:lat,end_lng:lng};
-    const rows=getLocalVisits();rows.push({...rec,next_action:next,followup_date:follow,prospect:true,prospect_status:status});setLocalVisits(rows);
-    try{await cloudInsertVisit(rec)}catch(e){const q=getQueue();q.push(rec);setQueue(q)}
-    updateDashboard();await loadMyProspects();toast('Alta guardada');
-  }finally{$('#saveProspect').disabled=false}
-}
-async function loadMyProspects(){
-  const a=getAuth();if(!a||a.role!=='seller')return;
-  const box=$('#prospectList');box.innerHTML='<div class="empty">Cargando prospectos…</div>';
-  let rows=getLocalVisits().filter(r=>r.vendor===a.vendor&&visitMeta(r).prospect);
-  try{
-    const cols='id,day,city,vendor,client,type,notes,start_ts,end_ts,duration_sec';
-    let path=`/rest/v1/${VISITS_TABLE}?select=${cols}&type=eq.PROSPECTO&order=start_ts.desc&limit=1000`;if(a.city&&a.city!=='ALL')path+=`&city=eq.${encodeURIComponent(a.city)}`;const cloud=await sbFetch(path);
-    if(Array.isArray(cloud))rows=[...cloud.filter(r=>vendorMatchesSeller(r.vendor,a.vendor)),...rows];
-  }catch(e){}
-  const map=new Map();rows.forEach(r=>map.set(String(r.id||[r.day,r.vendor,r.client,r.start_ts].join('|')),r));
-  rows=[...map.values()].sort((a,b)=>String(b.start_ts||'').localeCompare(String(a.start_ts||'')));
-  box.innerHTML=rows.length?rows.map(r=>{const m=visitMeta(r);return `<div class="adminRow"><div class="top"><b>${esc(r.client)}</b><span>${esc(m.prospect_status||'Nuevo')}</span></div><p>${esc(m.prospect_giro||'')} · ${esc(m.prospect_contact||'')} ${m.prospect_phone?'· '+esc(m.prospect_phone):''}</p>${m.text?`<p>${esc(m.text)}</p>`:''}${m.next_action?`<p>Próxima acción: ${esc(m.next_action)} ${m.followup_date?'· '+esc(m.followup_date):''}</p>`:''}</div>`}).join(''):'<div class="empty">Sin prospectos registrados.</div>';
-}
-
-function renderVisitState(){
-  const act=getActive(),box=$('#activeBox');
-  $('#startVisit').disabled=!!act;$('#endVisit').disabled=!act;
-  if(!act){box.style.display='none';$('#visitForm').style.opacity='1';return}
-  box.style.display='block';box.innerHTML=`<h3>Visita activa</h3><p><b>${esc(act.client)}</b></p><p>${esc(act.type)} · inicio ${fmtTime(act.start_ts)}</p><p>${esc(act.notes||'Sin comentarios')}</p>`;
-  $('#visitForm').style.opacity='.92';
-}
-function renderToday(){
-  const a=getAuth(),rows=getLocalVisits().filter(r=>r.day===today()&&(a?.role==='admin'||r.vendor===a?.vendor)).slice().reverse();
-  if($('#todaySummary'))$('#todaySummary').textContent=`${rows.length} registro${rows.length===1?'':'s'}`;
-  $('#todayVisits').innerHTML=rows.length?rows.map(r=>{const m=visitMeta(r);return `<div class="visitItem"><b>${m.prospect?'🎯 ':m.missed?'⚠️ ':''}${esc(r.client)}</b><span>${esc(r.type)} · ${m.missed?'No efectiva':m.prospect?'Prospecto':`${fmtTime(r.start_ts)}–${fmtTime(r.end_ts)} · ${durationText(r.duration_sec)}`}</span>${m.next_action?`<span>Próxima acción: ${esc(m.next_action)} ${m.followup_date?'· '+esc(m.followup_date):''}</span>`:''}</div>`}).join(''):'<div class="empty">Sin actividad registrada hoy.</div>';
-}
-
-
-function getLocalPromos(){try{return JSON.parse(localStorage.getItem(PROMOS_KEY)||'[]')}catch{return []}}
-function setLocalPromos(rows){localStorage.setItem(PROMOS_KEY,JSON.stringify(rows||[]))}
-function mergePromos(localRows, cloudRows){
-  const m=new Map();
-  [...(cloudRows||[]),...(localRows||[])].forEach(p=>{if(p&&p.id)m.set(String(p.id),p)});
-  return [...m.values()].sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
-}
-
-
-function cloudDiagSet(kind,msg,detail=''){
-  const st=$('#cloudDiagState'),dot=$('#cloudDiagDot'),box=$('#cloudDiagDetail');
-  if(st)st.textContent=msg;
-  if(dot){
-    dot.textContent=kind==='ok'?'✓ Conectado':kind==='bad'?'✕ Error':'● Probando';
-    dot.style.color=kind==='ok'?'#137a50':kind==='bad'?'#b42318':'#8a6400';
-  }
-  if(box)box.textContent=detail||msg;
-}
-function humanCloudError(e){
-  const raw=String(e?.message||e||'Error desconocido');
-  if(/401|JWT|apikey|API key|invalid token/i.test(raw))return 'API key / JWT inválido o rechazado.';
-  if(/403|permission|policy|row-level|RLS/i.test(raw))return 'RLS o permisos están bloqueando la operación.';
-  if(/404|relation .* does not exist|table/i.test(raw))return 'La tabla o endpoint no existe.';
-  if(/Failed to fetch|NetworkError|Load failed|CORS/i.test(raw))return 'No hubo respuesta de red/CORS hacia Supabase.';
-  if(/check constraint|violates check/i.test(raw))return 'La tabla rechazó uno de los valores por una validación/check.';
-  if(/column .* does not exist/i.test(raw))return 'La estructura de columnas no coincide con la app.';
-  return raw;
-}
-async function cloudTestRead(show=true){
-  if(show)cloudDiagSet('wait','Probando lectura…','Consultando tabla visits…');
-  try{
-    const r=await sbFetch(`/rest/v1/${VISITS_TABLE}?select=id,day,vendor,client&limit=1`);
-    const detail=`LECTURA OK\nProyecto: ${SUPABASE_URL}\nTabla: ${VISITS_TABLE}\nRespuesta: ${Array.isArray(r)?r.length:0} registro(s)`;
-    if(show)cloudDiagSet('ok','Lectura Cloud OK',detail);
-    return {ok:true,detail};
+    await cloudInsert(rec);
+    $("#saveMsg").textContent="✓ Visita guardada en Cloud.";
+    $("#syncState").textContent="✓ Cloud";
   }catch(e){
-    const detail=`LECTURA FALLÓ\n${humanCloudError(e)}\n\nDetalle técnico:\n${String(e?.message||e)}`;
-    if(show)cloudDiagSet('bad','Lectura Cloud falló',detail);
-    return {ok:false,detail,error:e};
+    const q=getQueue();q.push(rec);setQueue(q);
+    $("#saveMsg").textContent="Guardada en el celular. Se sincronizará cuando haya conexión.";
+    $("#syncState").textContent="Pendiente";
   }
-}
-async function cloudTestWrite(show=true){
-  if(show)cloudDiagSet('wait','Probando escritura…','Creando y eliminando un registro de diagnóstico…');
-  const id=uuid(),now=new Date().toISOString();
-  const body={id,day:today(),city:'GDL',vendor:'Admin',client:'DIAG::Cloud',type:'Visita de Seguimiento',notes:'Diagnóstico automático V3.5',start_ts:now,end_ts:now,duration_sec:0,start_lat:null,start_lng:null,end_lat:null,end_lng:null};
-  try{
-    await sbFetch(`/rest/v1/${VISITS_TABLE}`,{method:'POST',headers:{Prefer:'return=minimal'},body});
-    let cleanup='Limpieza OK';
-    try{await sbFetch(`/rest/v1/${VISITS_TABLE}?id=eq.${encodeURIComponent(id)}`,{method:'DELETE',headers:{Prefer:'return=minimal'}})}catch(e){cleanup='Escritura OK; no se pudo borrar el registro de prueba.'}
-    const detail=`ESCRITURA OK\nProyecto: ${SUPABASE_URL}\nTabla: ${VISITS_TABLE}\n${cleanup}`;
-    if(show)cloudDiagSet('ok','Escritura Cloud OK',detail);
-    return {ok:true,detail};
-  }catch(e){
-    const detail=`ESCRITURA FALLÓ\n${humanCloudError(e)}\n\nDetalle técnico:\n${String(e?.message||e)}`;
-    if(show)cloudDiagSet('bad','Escritura Cloud falló',detail);
-    return {ok:false,detail,error:e};
-  }
-}
-async function cloudTestAll(){
-  cloudDiagSet('wait','Diagnóstico en curso…','1/2 Probando lectura…');
-  const r=await cloudTestRead(false);
-  if(!r.ok){cloudDiagSet('bad','Cloud no disponible',r.detail);return}
-  cloudDiagSet('wait','Lectura OK; probando escritura…','2/2 Probando escritura…');
-  const w=await cloudTestWrite(false);
-  if(!w.ok){cloudDiagSet('bad','Cloud lectura OK / escritura falló',`${r.detail}\n\n${w.detail}`);return}
-  cloudDiagSet('ok','Supabase conectado',`${r.detail}\n\n${w.detail}`);
-}
-
-function sbUrl(path){return SUPABASE_URL.replace(/\/$/,'')+path}
-async function sbFetch(path,{method='GET',body=null,headers={},timeout=12000}={}){
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),timeout);
-  const opts={method,signal:ctrl.signal,headers:{apikey:SUPABASE_ANON_KEY,...headers}};
-  if(body!==null){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}
-  try{
-    const r=await fetch(sbUrl(path),opts),txt=await r.text();
-    if(!r.ok)throw new Error(txt||('HTTP '+r.status));
-    if(!txt.trim())return null;
-    try{return JSON.parse(txt)}catch{return txt}
-  }catch(e){
-    if(e?.name==='AbortError')throw new Error('Tiempo de espera agotado al conectar con Supabase');
-    throw e;
-  }finally{
-    clearTimeout(timer);
-  }
-}
-async function cloudInsertVisit(rec){
-  const body={
-    id:rec.id,day:rec.day,city:rec.city,vendor:rec.vendor,client:rec.client,type:rec.type,notes:rec.notes||'',
-    start_ts:rec.start_ts,end_ts:rec.end_ts,duration_sec:Number(rec.duration_sec)||0,
-    start_lat:rec.start_lat??null,start_lng:rec.start_lng??null,end_lat:rec.end_lat??null,end_lng:rec.end_lng??null
-  };
-  await sbFetch(`/rest/v1/${VISITS_TABLE}`,{method:'POST',headers:{Prefer:'return=minimal'},body});
+  $("#visitNotes").value="";$("#clientSelect").value="";
+  renderSellerStats();
+  $("#saveVisit").disabled=false;
 }
 async function flushQueue(){
-  const q=getQueue();const pending=[];let sent=0;
-  for(const r of q){try{await cloudInsertVisit(r);sent++}catch(e){pending.push(r)}}
+  const q=getQueue();if(!q.length)return;
+  const pending=[];
+  for(const r of q){try{await cloudInsert(r)}catch{pending.push(r)}}
   setQueue(pending);
-
-  const pq=getPromoQueue();const pPending=[];let pSent=0;
-  for(const p of pq){
-    try{await cloudPromoRevision(p);pSent++}
-    catch(e){pPending.push(p)}
-  }
-  setPromoQueue(pPending);
-
-  const total=sent+pSent;
-  if(total)toast(`Sincronizados: ${total}`);
-  updateQueueStat();
-  return total;
+  $("#syncState").textContent=pending.length?`${pending.length} pendiente${pending.length===1?"":"s"}`:"✓ Cloud";
 }
-function updateQueueStat(){
-  const v=getQueue().length,pq=getPromoQueue().length,n=v+pq;
-  $('#queueStats').textContent=n;
-  const s=$('#syncLabel'); if(s)s.textContent=n?`${n} pendiente${n===1?'':'s'} (${v} visitas, ${pq} promos)`:'Todo sincronizado';
-  const p=$('#sellerSyncStatus'); if(p)p.textContent=n?`${n} pendiente${n===1?'':'s'}`:'✓ Sincronizado';
+function renderSellerStats(){
+  const rows=getLocal().filter(r=>r.vendor===AUTH.vendor);
+  $("#todayCount").textContent=rows.filter(r=>r.day===today()).length;
+  $("#monthCount").textContent=rows.filter(r=>String(r.day||"").startsWith(today().slice(0,7))).length;
 }
-
-
-function promoEventBody(p){
-  return JSON.stringify({
-    v:4,promo_marker:true,promo_id:String(p.promo_id||p.id||''),
-    title:p.title||'',comments:p.comments||'',image:p.image||'',
-    start:p.start||'',end:p.end||'',active:p.active!==false,
-    updated_at:p.updated_at||new Date().toISOString()
-  });
-}
-function parsePromoEvent(r){
+async function loadAdmin(){
+  const box=$("#adminList");box.innerHTML='<div class="item"><span>Cargando Supabase…</span></div>';
+  $("#adminStatus").textContent="";
   try{
-    if(!String(r.client||'').startsWith('PROMO::'))return null;
-    const b=JSON.parse(r.notes||'{}');
-    if(!b||b.promo_marker!==true||!b.promo_id)return null;
-    return {
-      id:String(b.promo_id),promo_id:String(b.promo_id),
-      title:b.title||String(r.client||'').split('::').slice(2).join('::')||'Promoción',
-      comments:b.comments||'',image:b.image||'',start:b.start||'',end:b.end||'',
-      active:b.active!==false,created_at:b.updated_at||r.start_ts||r.day||'',
-      updated_at:b.updated_at||r.start_ts||''
-    };
-  }catch(e){return null}
-}
-async function cloudPromoRevision(p){
-  const now=new Date().toISOString();
-  const promoId=String(p.promo_id||p.id||uuid());
-  const title=String(p.title||'Promoción').slice(0,120);
-  const rec={
-    id:uuid(),
-    day:today(),
-    city:'GDL',
-    vendor:'Admin',
-    client:`PROMO::${promoId}::${title}`,
-    type:'Visita de Seguimiento',
-    notes:promoEventBody({...p,promo_id:promoId,updated_at:now}),
-    start_ts:now,end_ts:now,duration_sec:0,
-    start_lat:null,start_lng:null,end_lat:null,end_lng:null
-  };
-  await cloudInsertVisit(rec);
-}
-
-function promoPayloadBody({comments,image,start,end}){return JSON.stringify({v:1,comments,image,start,end})}
-function parsePromo(r){
-  try{const b=JSON.parse(r.body||'{}');return {...r,comments:b.comments||'',image:b.image||'',start:b.start||'',end:b.end||''}}catch{return {...r,comments:r.body||'',image:'',start:'',end:''}}
-}
-function promoIsCurrent(p){
-  const d=today();if(p.start&&d<p.start)return false;if(p.end&&d>p.end)return false;return p.active!==false;
-}
-async function fetchPromos(activeOnly=false){
-  const local=getLocalPromos();
-  let shared=[];
-  try{
-    const cols='id,day,city,vendor,client,type,notes,start_ts';
-    const rows=await sbFetch(`/rest/v1/${VISITS_TABLE}?select=${cols}&vendor=eq.Admin&order=start_ts.desc&limit=500`);
-    const parsed=(Array.isArray(rows)?rows:[]).map(parsePromoEvent).filter(Boolean);
-    const latest=new Map();
-    parsed.forEach(p=>{
-      const prev=latest.get(p.promo_id);
-      if(!prev||String(p.updated_at||'')>String(prev.updated_at||''))latest.set(p.promo_id,p);
-    });
-    shared=[...latest.values()];
-  }catch(e){
-    shared=[];
-  }
-  const merged=mergePromos(local,shared);
-  return activeOnly?merged.filter(p=>p.active!==false):merged;
-}
-async function loadPromos(){
-  const box=$('#promoList');box.innerHTML='<div class="empty">Cargando promociones…</div>';
-  try{
-    const rows=(await fetchPromos(true)).filter(promoIsCurrent);
-    if(!rows.length){box.innerHTML='<div class="empty">No hay promociones vigentes publicadas.</div>';return}
-    box.innerHTML=rows.map(p=>`<article class="promoCard">${p.image?`<img src="${p.image}" alt="">`:''}<div class="promoBody"><b>${esc(p.title)}</b><p>${esc(p.comments)}</p><div class="promoMeta">${p.start||'—'} → ${p.end||'—'}</div></div></article>`).join('');
-  }catch(e){box.innerHTML='<div class="empty">No se pudieron cargar promociones desde Cloud. La app sigue funcionando; intenta Actualizar más tarde.</div>'}
-}
-async function imageToData(file){
-  if(!file)return CURRENT_PROMO_IMAGE||'';
-  const data=await new Promise((resolve,reject)=>{
-    const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(file)
-  });
-  const img=await new Promise((resolve,reject)=>{
-    const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=data
-  });
-  const max=640,scale=Math.min(1,max/Math.max(img.width,img.height));
-  const w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));
-  const c=document.createElement('canvas');c.width=w;c.height=h;
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
-  return c.toDataURL('image/jpeg',.55);
-}
-async function previewPromoImage(){
-  const f=$('#promoImage').files[0];if(!f)return;
-  try{CURRENT_PROMO_IMAGE=await imageToData(f);$('#promoPreviewImg').src=CURRENT_PROMO_IMAGE;$('#promoPreview').style.display='block'}catch{toast('No se pudo leer imagen')}
-}
-function resetPromoForm(){
-  $('#promoEditId').value='';$('#promoTitle').value='';$('#promoComments').value='';$('#promoStart').value=today();$('#promoEnd').value='';$('#promoImage').value='';CURRENT_PROMO_IMAGE='';$('#promoPreview').style.display='none';$('#savePromo').textContent='Guardar promoción';
-}
-async function savePromo(){
-  const a=getAuth();if(!a||a.role!=='admin')return;
-  const title=$('#promoTitle').value.trim(),comments=$('#promoComments').value.trim(),start=$('#promoStart').value,end=$('#promoEnd').value;
-  if(!title)return toast('Escribe el tema');
-  $('#savePromo').disabled=true;
-  try{
-    const file=$('#promoImage').files[0];
-    const image=file?await imageToData(file):CURRENT_PROMO_IMAGE;
-    const promoId=$('#promoEditId').value||uuid();
-    const now=new Date().toISOString();
-    const promo={id:promoId,promo_id:promoId,title,comments,image,start,end,active:true,created_at:now,updated_at:now};
-
-    let locals=getLocalPromos();
-    const idx=locals.findIndex(x=>String(x.id)===String(promoId));
-    if(idx>=0)locals[idx]=promo;else locals.unshift(promo);
-    setLocalPromos(locals);
-
-    try{
-      await cloudPromoRevision(promo);
-      setPromoQueue(getPromoQueue().filter(x=>String(x.promo_id||x.id)!==String(promoId)));
-      toast('Promoción publicada para vendedores');
-    }catch(e){
-      queuePromoRevision(promo);
-      toast('Guardada. Quedó pendiente de sincronizar');
-    }
-
-    resetPromoForm();initAltaForm();
-    await loadAdminPromos();
-  }catch(e){
-    console.error('PROMO PROCESS ERROR',e);
-    toast('No se pudo procesar la promoción');
-  }finally{
-    $('#savePromo').disabled=false;updateQueueStat();
-  }
-}
-async function loadAdminPromos(){
-  if(getAuth()?.role!=='admin')return;
-  const box=$('#adminPromos');box.innerHTML='<div class="empty">Cargando…</div>';
-  try{
-    ADMIN_PROMOS_CACHE=await fetchPromos(false);
-    if(!ADMIN_PROMOS_CACHE.length){box.innerHTML='<div class="empty">Sin promociones publicadas.</div>';return}
-    box.innerHTML=ADMIN_PROMOS_CACHE.map(p=>`<div class="adminRow"><div class="top"><b>${esc(p.title)}</b><span>${p.active===false?'Inactiva':'Activa'}</span></div><p>${esc(p.comments||'Sin comentarios')}</p><div class="miniBtns"><button data-edit-promo="${p.id}">Editar</button><button data-toggle-promo="${p.id}">${p.active===false?'Activar':'Desactivar'}</button><button data-delete-promo="${p.id}">Eliminar</button></div></div>`).join('');
-    $$('[data-edit-promo]').forEach(b=>b.onclick=()=>editPromo(b.dataset.editPromo));
-    $$('[data-toggle-promo]').forEach(b=>b.onclick=()=>togglePromo(b.dataset.togglePromo));
-    $$('[data-delete-promo]').forEach(b=>b.onclick=()=>deletePromo(b.dataset.deletePromo));
-  }catch(e){box.innerHTML='<div class="empty">No se pudo cargar promociones.</div>'}
-}
-function editPromo(id){
-  const p=ADMIN_PROMOS_CACHE.find(x=>x.id===id);if(!p)return;
-  $('#promoEditId').value=p.id;$('#promoTitle').value=p.title||'';$('#promoComments').value=p.comments||'';$('#promoStart').value=p.start||'';$('#promoEnd').value=p.end||'';CURRENT_PROMO_IMAGE=p.image||'';
-  if(CURRENT_PROMO_IMAGE){$('#promoPreviewImg').src=CURRENT_PROMO_IMAGE;$('#promoPreview').style.display='block'}else $('#promoPreview').style.display='none';
-  $('#savePromo').textContent='Actualizar promoción';window.scrollTo({top:0,behavior:'smooth'});
-}
-async function togglePromo(id){
-  const p=ADMIN_PROMOS_CACHE.find(x=>String(x.id)===String(id));if(!p)return;
-  const updated={...p,promo_id:String(id),active:!p.active,updated_at:new Date().toISOString()};
-  let locals=getLocalPromos(),i=locals.findIndex(x=>String(x.id)===String(id));
-  if(i>=0)locals[i]=updated;else locals.unshift(updated);
-  setLocalPromos(locals);
-  try{
-    await cloudPromoRevision(updated);
-    toast(updated.active?'Promoción activada':'Promoción desactivada');
-  }catch(e){toast('Cambio local; Cloud no respondió')}
-  await loadAdminPromos();
-}
-async function deletePromo(id){
-  if(!confirm('¿Eliminar esta promoción?'))return;
-  const p=ADMIN_PROMOS_CACHE.find(x=>String(x.id)===String(id));if(!p)return;
-  const tomb={...p,promo_id:String(id),active:false,updated_at:new Date().toISOString()};
-  setLocalPromos(getLocalPromos().filter(x=>String(x.id)!==String(id)));
-  try{await cloudPromoRevision(tomb);toast('Promoción eliminada')}catch(e){toast('Eliminada localmente; Cloud no respondió')}
-  await loadAdminPromos();
-}
-
-
-function localSellerVisits(vendor,from,to){
-  return getLocalVisits().filter(r=>{
-    if(String(r.vendor)!==String(vendor))return false;
-    if(from&&String(r.day)<from)return false;
-    if(to&&String(r.day)>to)return false;
-    return true;
-  });
-}
-async function loadSellerHistory(){
-  const a=getAuth();if(!a||a.role!=='seller')return;
-  const from=$('#sellerHistFrom').value,to=$('#sellerHistTo').value;
-  const box=$('#sellerHistory');
-  box.innerHTML='<div class="empty">Consultando visitas en Supabase…</div>';
-  let rows=[],cloudOk=false;
-  try{
-    const cols='id,day,city,vendor,client,type,notes,start_ts,end_ts,duration_sec';
-    // Important: do NOT filter by vendor on the server.
-    // Historical versions used full names, while the current login uses AGENTE DE VENTAS labels.
-    let path=`/rest/v1/${VISITS_TABLE}?select=${cols}&order=start_ts.desc&limit=5000`;
-    if(a.city&&a.city!=='ALL')path+=`&city=eq.${encodeURIComponent(a.city)}`;
+    const vendor=$("#adminVendor").value,from=$("#adminFrom").value,to=$("#adminTo").value;
+    let path=`/rest/v1/${VISITS_TABLE}?select=id,day,city,vendor,client,type,notes,start_ts&order=start_ts.desc&limit=5000`;
+    if(vendor)path+=`&vendor=eq.${encodeURIComponent(vendor)}`;
     if(from)path+=`&day=gte.${from}`;
     if(to)path+=`&day=lte.${to}`;
-    const cloud=await sbFetch(path);
-    rows=(Array.isArray(cloud)?cloud:[]).filter(r=>vendorMatchesSeller(r.vendor,a.vendor));
-    cloudOk=true;
+    let rows=await sbFetch(path);rows=Array.isArray(rows)?rows:[];
+    rows=rows.filter(r=>String(r.vendor||"").toUpperCase()!=="ADMIN"&&!String(r.client||"").startsWith("PROMO::"));
+    $("#adminTotal").textContent=rows.length;
+    $("#adminSellers").textContent=new Set(rows.map(r=>r.vendor).filter(Boolean)).size;
+    $("#adminStatus").textContent=`${rows.length} visitas encontradas.`;
+    box.innerHTML=rows.length?rows.map(r=>`<div class="item"><b>${esc(r.vendor)} · ${esc(r.client)}</b><span>${esc(r.day)} · ${esc(r.type)}</span>${r.notes?`<p>${esc(r.notes)}</p>`:""}</div>`).join(""):'<div class="item"><span>No hay visitas para estos filtros.</span></div>';
   }catch(e){
-    console.error('SELLER HISTORY CLOUD ERROR',e);
-    rows=localSellerVisits(a.vendor,from,to);
-    box.innerHTML=`<div class="empty" style="text-align:left"><b>No se pudo consultar Cloud.</b><br>${esc(humanCloudError(e))}<br><br>Se mostrarán únicamente registros guardados en este celular.</div>`;
-  }
-  rows=rows.filter(r=>String(r.type).toUpperCase()!=='PROMOTION'&&String(r.vendor).toUpperCase()!=='ADMIN');
-  if(cloudOk){
-    const sourceText=`${rows.length} visita${rows.length===1?'':'s'} encontrada${rows.length===1?'':'s'} en Cloud`;
-    box.innerHTML=rows.length
-      ? `<div class="pill" style="margin-bottom:8px">${sourceText}</div>`+
-        rows.map(r=>{const m=visitMeta(r);return `<div class="adminRow"><div class="top"><b>${m.prospect?'🎯 ':m.missed?'⚠️ ':''}${esc(r.client)}</b><span>${esc(r.day)}</span></div><p>${esc(r.type)} · ${m.missed?'No efectiva':m.prospect?'Prospecto':`${fmtTime(r.start_ts)}–${fmtTime(r.end_ts)} · ${durationText(r.duration_sec)}`}</p>${m.next_action?`<p>Próxima acción: ${esc(m.next_action)} ${m.followup_date?'· '+esc(m.followup_date):''}</p>`:''}${m.text?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.text)}</p>`:''}<p style="font-size:9px;color:var(--muted)">Cloud: ${esc(r.vendor||'—')}</p></div>`}).join('')
-      : '<div class="empty">Supabase respondió correctamente, pero no encontré visitas de este vendedor en el periodo seleccionado.</div>';
-  } else if(rows.length){
-    box.innerHTML += rows.map(r=>{const m=visitMeta(r);return `<div class="adminRow"><div class="top"><b>${esc(r.client)}</b><span>${esc(r.day)}</span></div><p>${esc(r.type)}</p>${m.text?`<p>${esc(m.text)}</p>`:''}</div>`}).join('');
+    $("#adminStatus").textContent="No se pudo conectar con Supabase.";
+    box.innerHTML='<div class="item"><span>Revisa conexión y permisos de Cloud.</span></div>';
   }
 }
-function fillAdminVendorFilter(){
-  const s=$('#adminVendorFilter');if(!s)return;
-  const vals=[...new Set(Object.values(SELLERS).flat())].sort((a,b)=>a.localeCompare(b,'es'));
-  s.innerHTML='<option value="">Todos</option>'+vals.map(v=>`<option>${esc(v)}</option>`).join('');
-  const c=$('#adminCityFilter');if(c)c.innerHTML='<option value="">Todas</option>'+Object.keys(SELLERS).map(x=>`<option value="${esc(x)}">${esc(CITY_LABELS[x]||x)}</option>`).join('');
+function filterClientSelect(){
+  const q=norm($("#clientSearch").value);
+  fillClientSelect(!q?CLIENTS:CLIENTS.filter(c=>norm(c.code+" "+c.name).includes(q)).slice(0,300));
+}
+function filterClientList(){
+  const q=norm($("#clientListSearch").value);
+  renderClientList(!q?CLIENTS:CLIENTS.filter(c=>norm(c.code+" "+c.name).includes(q)).slice(0,500));
 }
 
-async function loadAdminVisits(){
-  if(getAuth()?.role!=='admin')return;
-  const vendor=$('#adminVendorFilter')?.value||'',city=$('#adminCityFilter')?.value||'';
-  let from=$('#adminFromFilter')?.value||'',to=$('#adminToFilter')?.value||'';
-  const month=$('#adminMonthFilter')?.value||'';if(month){const r=monthRange(month);from=r.from;to=r.to}
-  const box=$('#adminVisits');box.innerHTML='<div class="empty">Cargando historial Cloud…</div>';
-  let rows=[],cloudFailed=false;
-  try{
-    const cols='id,day,city,vendor,client,type,notes,start_ts,end_ts,duration_sec,start_lat,start_lng,end_lat,end_lng';
-    let path=`/rest/v1/${VISITS_TABLE}?select=${cols}&order=start_ts.desc&limit=4000`;
-    if(vendor)path+=`&vendor=eq.${encodeURIComponent(vendor)}`;if(city)path+=`&city=eq.${encodeURIComponent(city)}`;if(from)path+=`&day=gte.${from}`;if(to)path+=`&day=lte.${to}`;
-    const cloud=await sbFetch(path);rows=Array.isArray(cloud)?cloud:[];
-  }catch(e){
-    cloudFailed=true;
-    console.error('ADMIN CLOUD ERROR',e);
-    const local=getLocalVisits();
-    rows=local;
-    box.innerHTML=`<div class="empty" style="text-align:left"><b>No se pudo leer Supabase.</b><br>${esc(humanCloudError(e))}<br><br>Mostrando ${local.length} registro(s) guardados localmente en este dispositivo.</div>`;
-    toast('Cloud no respondió; revisa Estado de Cloud');
-  }
-  rows=rows.filter(r=>String(r.type).toUpperCase()!=='PROMOTION'&&String(r.city).toUpperCase()!=='PROMO');
-  ADMIN_VISITS_CACHE=rows;
-  const prospects=rows.filter(r=>visitMeta(r).prospect),missed=rows.filter(r=>visitMeta(r).missed),effective=rows.filter(r=>!visitMeta(r).prospect&&!visitMeta(r).missed);
-  $('#adminVisitStats').textContent=effective.length;$('#adminProspectStats').textContent=prospects.length;$('#adminMissedStats').textContent=missed.length;
-  if(!cloudFailed){
-    box.innerHTML=rows.length?rows.slice(0,800).map(r=>{const m=visitMeta(r);return `<div class="adminRow"><div class="top"><b>${esc(r.vendor)} · ${m.prospect?'🎯 ':m.missed?'⚠️ ':''}${esc(r.client)}</b><span>${esc(r.day)}</span></div><p>${esc(r.type)} · ${m.missed?'No efectiva':m.prospect?'Prospecto':`${fmtTime(r.start_ts)}–${fmtTime(r.end_ts)} · ${durationText(r.duration_sec)}`}</p>${m.next_action?`<p>Próxima acción: ${esc(m.next_action)} ${m.followup_date?'· '+esc(m.followup_date):''}</p>`:''}${m.text?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.text)}</p>`:''}</div>`}).join(''):'<div class="empty">Supabase respondió correctamente, pero no hay registros para los filtros seleccionados.</div>';
-  }
-  renderAdminSellerSummary(rows);
-}
-
-function renderAdminSellerSummary(rows){
-  const map=new Map();
-  rows.forEach(r=>{
-    if(!r.vendor||r.vendor==='ADMIN')return;
-    if(!map.has(r.vendor))map.set(r.vendor,{visits:0,prospects:0,missed:0,dur:0,clients:new Set()});
-    const x=map.get(r.vendor),m=visitMeta(r);
-    if(m.prospect)x.prospects++; else if(m.missed)x.missed++; else{x.visits++;x.dur+=Number(r.duration_sec)||0;x.clients.add(clientKey(r.client))}
-  });
-  const box=$('#adminSellerSummary');
-  box.innerHTML=[...map.entries()].sort((a,b)=>b[1].visits-a[1].visits).map(([v,x])=>`<div class="adminRow"><div class="top"><b>${esc(v)}</b><span>${x.visits} visitas</span></div><p>Sucursal ${x.branches} · Prospectos ${x.prospects} · No visitados ${x.missed} · Duración prom. ${x.visits?Math.round((x.dur/x.visits)/60):0} min</p><p><b>Cobertura cartera:</b> ${PORTFOLIO_TOTALS[v]?Math.min(100,Math.round((x.clients.size/PORTFOLIO_TOTALS[v])*100)):0}% · ${x.clients.size}/${PORTFOLIO_TOTALS[v]||0} clientes</p></div>`).join('')||'<div class="empty">Sin información.</div>';
-}
-async function loadAgingClients(days){
-  const box=$('#agingClients');box.innerHTML='<div class="empty">Analizando clientes…</div>';
-  const cutoff=new Date(Date.now()-Number(days)*864e5).toISOString().slice(0,10);
-  let rows=[];
-  try{
-    const cols='day,vendor,client,type,notes,start_ts';
-    const cloud=await sbFetch(`/rest/v1/${VISITS_TABLE}?select=${cols}&day=gte.${new Date(Date.now()-180*864e5).toISOString().slice(0,10)}&order=start_ts.desc&limit=5000`);
-    rows=Array.isArray(cloud)?cloud:[];
-  }catch(e){}
-  const last=new Map();
-  rows.filter(r=>!visitMeta(r).prospect&&!visitMeta(r).missed&&String(r.type).toUpperCase()!=='PROMOTION').forEach(r=>{
-    const k=`${r.vendor}|${r.client}`;if(!last.has(k)||String(r.day)>String(last.get(k).day))last.set(k,r)
-  });
-  const old=[...last.values()].filter(r=>String(r.day)<=cutoff).sort((a,b)=>String(a.day).localeCompare(String(b.day))).slice(0,200);
-  box.innerHTML=old.length?old.map(r=>`<div class="adminRow"><div class="top"><b>${esc(r.vendor)} · ${esc(r.client)}</b><span>${esc(r.day)}</span></div><p>Sin visita efectiva en ${days}+ días.</p></div>`).join(''):'<div class="empty">Sin clientes en este rango.</div>';
-}
-
-function csv(v){return '"'+String(v??'').replaceAll('"','""')+'"'}
-function exportAdminCsv(){
-  if(!ADMIN_VISITS_CACHE.length)return toast('Primero carga visitas');
-  const h=['Fecha','Ciudad','Vendedor','Cliente','Tipo','Comentarios','Inicio','Fin','Duración min'];
-  const lines=[h.map(csv).join(',')].concat(ADMIN_VISITS_CACHE.map(r=>[r.day,r.city,r.vendor,r.client,r.type,r.notes,r.start_ts,r.end_ts,Math.round((r.duration_sec||0)/60)].map(csv).join(',')));
-  const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`visitas_${today()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
-}
-
-function updateNet(){const on=navigator.onLine;$('#net').textContent=on?'● En línea':'● Sin conexión';$('#net').style.opacity=on?'1':'.72'}
-
-fillUsers();syncSession();updateNet();renderToday();updateQueueStat();updateDashboard();fillAdminVendorFilter();
-const d=new Date();
-const currentMonth=d.toISOString().slice(0,7), currentRange=monthRange(currentMonth);
-if($('#sellerHistFrom'))$('#sellerHistFrom').value=currentRange.from;
-if($('#sellerHistTo'))$('#sellerHistTo').value=currentRange.to;
-if($('#sellerHistMonth'))$('#sellerHistMonth').value=currentMonth;
-if($('#adminMonthFilter'))$('#adminMonthFilter').value='';
-if($('#prosFollowup'))$('#prosFollowup').value=d.toISOString().slice(0,10);
-window.addEventListener('online',()=>{updateNet();setTimeout(flushQueue,600)});window.addEventListener('offline',updateNet);
-$('#loginBtn').onclick=login;$('#loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('#logout').onclick=logout;
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-$('#openQuote').onclick=$('#moreQuote').onclick=()=>openExternal(QUOTE_URL);
-$('#openOrders').onclick=$('#moreOrders').onclick=()=>openExternal(ORDERS_URL);
-$('#clientSearch').addEventListener('input',filterClients);$('#startVisit').onclick=startVisit;$('#endVisit').onclick=endVisit;
-$('#centerMap').onclick=()=>centerOnCurrentLocation(true);
-$('#quickNewVisit').onclick=()=>go('visits');
-$('#cantVisit').onclick=toggleCantVisit;
-$$('[data-reason]').forEach(b=>b.onclick=()=>chooseReason(b.dataset.reason));
-$('#saveCantVisit').onclick=saveCantVisit;
-$('#refreshPromos').onclick=loadPromos;$('#promoImage').addEventListener('change',previewPromoImage);$('#savePromo').onclick=savePromo;$('#cancelPromoEdit').onclick=resetPromoForm;$('#loadAdminPromos').onclick=loadAdminPromos;
-$('#testCloudRead').onclick=()=>cloudTestRead(true);$('#testCloudWrite').onclick=()=>cloudTestWrite(true);$('#testCloudAll').onclick=cloudTestAll;
-$('#loadAdminVisits').onclick=loadAdminVisits;
-$('#clearAdminFilters').onclick=()=>{
-  $('#adminVendorFilter').value='';
-  $('#adminCityFilter').value='';
-  $('#adminMonthFilter').value='';
-  $('#adminFromFilter').value='';
-  $('#adminToFilter').value='';
-  loadAdminVisits();
-};
-$('#syncNow').onclick=flushQueue;$('#exportCsv').onclick=exportAdminCsv;
-$('#saveProspect').onclick=saveProspect;$('#downloadAltaExcel').onclick=()=>generateAltaExcel(false);$('#sendAltaOutlook').onclick=()=>generateAltaExcel(true);$('#refreshProspects').onclick=loadMyProspects;
-$('#moreHistory').onclick=()=>go('visits');
-$('#histThisMonth').onclick=()=>setSellerHistoryMonth(new Date().toISOString().slice(0,7));
-$('#histAll').onclick=()=>{$('#sellerHistMonth').value='';$('#sellerHistFrom').value='';$('#sellerHistTo').value='';loadSellerHistory();};
-$('#histPrevMonth').onclick=()=>{const d=new Date();d.setMonth(d.getMonth()-1);setSellerHistoryMonth(d.toISOString().slice(0,7))};
-$('#sellerHistMonth').addEventListener('change',e=>setSellerHistoryMonth(e.target.value));
-$('#sellerHistFrom').addEventListener('change',()=>{$('#sellerHistMonth').value='';});
-$('#sellerHistTo').addEventListener('change',()=>{$('#sellerHistMonth').value='';});
-$$('[data-aging]').forEach(b=>b.onclick=()=>loadAgingClients(b.dataset.aging));$('#loadSellerHistory').onclick=loadSellerHistory;
-resetPromoForm();
-if(getAuth()&&navigator.onLine)setTimeout(flushQueue,2200);
-
-// V3.5 · estabilidad móvil sin Service Worker.
-// Evita que una versión vieja quede atrapada en caché del teléfono.
-window.addEventListener('error',e=>console.error('APP ERROR',e.error||e.message));
-window.addEventListener('unhandledrejection',e=>console.error('APP PROMISE ERROR',e.reason));
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
-}
-
+fillUsers();
+$("#adminFrom").value=monthStart();$("#adminTo").value=today();
+$("#loginBtn").onclick=login;
+$("#loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("#sellerLogout").onclick=$("#adminLogout").onclick=logout;
+$("#saveVisit").onclick=saveVisit;
+$("#clientSearch").addEventListener("input",filterClientSelect);
+$("#clientListSearch").addEventListener("input",filterClientList);
+$("#loadAdmin").onclick=loadAdmin;
+$("#clearAdmin").onclick=()=>{$("#adminVendor").value="";$("#adminFrom").value="";$("#adminTo").value="";loadAdmin()};
+window.addEventListener("online",()=>{updateNet();if(AUTH?.role==="seller")flushQueue()});
+window.addEventListener("offline",updateNet);
+updateNet();
+bootSession();
 </script>
 </body>
 </html>

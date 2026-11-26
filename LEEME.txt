@@ -1,0 +1,16 @@
+TOYO FOODS · APP VISITAS LITE V1
+
+Sube a la raíz de GitHub Pages:
+- index.html
+- .nojekyll
+- carpeta data completa
+
+No requiere assets, mapas, manifest, service worker ni librerías externas.
+
+Login actual:
+- Vendedores: nombre del vendedor + contraseña existente.
+- Admin: usuario Admin.
+- Contraseña configurada en esta versión: Toyo2026
+
+Supabase:
+Usa la tabla existente public.visits.
